@@ -18,6 +18,7 @@ import {
   renderPrivacyPage,
   renderFaqPage,
 } from './components/page-content.js';
+import { applyPageSeo } from './services/seo-service.js';
 
 let currentTreeState = null;
 let currentTreeView = null;
@@ -161,6 +162,7 @@ async function handleLanguageChange(lang) {
   const isTreeMode = isHome && Boolean(currentTreeState);
 
   renderLayout();
+  applyPageSeo();
 
   if (isTreeMode && currentTreeView) {
     const treeHost = document.getElementById('tree-view-container');
@@ -187,6 +189,7 @@ async function bootstrap() {
   await initLanguage();
   renderLayout();
   renderStaticPage();
+  applyPageSeo();
   mountDeveloperMessage();
   mountBackToTop();
 }
