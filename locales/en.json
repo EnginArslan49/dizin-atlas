@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "DizinAtlas",
+    "description": "Local File and Folder Tree Viewer"
+  },
+  "nav": {
+    "home": "Home",
+    "howToUse": "How to Use",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "about": "About"
+  },
+  "footer": {
+    "pages": "Pages",
+    "social": "Social Media",
+    "rights": "All rights reserved.",
+    "developerDescription": "DizinAtlas is a free and privacy-focused open source project developed by Engin ARSLAN."
+  }
+}

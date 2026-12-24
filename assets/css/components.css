@@ -1,0 +1,221 @@
+/**
+ * DizinAtlas – Özel bileşen stilleri (Bootstrap tamamlayıcı).
+ */
+
+/* Header */
+.app-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.app-header .navbar {
+  min-height: var(--header-height);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
+  color: var(--color-text) !important;
+}
+
+.app-brand:hover {
+  text-decoration: none;
+}
+
+.app-brand__logo {
+  width: 28px;
+  height: 28px;
+}
+
+.app-nav {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.app-nav .nav-link {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  padding: var(--space-2) var(--space-3) !important;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.app-nav .nav-link:hover,
+.app-nav .nav-link.active {
+  color: var(--color-text);
+  background-color: var(--color-bg-subtle);
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.icon-btn::after {
+  display: none !important;
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Footer */
+.app-footer {
+  background-color: var(--color-bg-elevated);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) 0 var(--space-6);
+  margin-top: var(--space-12);
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+}
+
+.app-footer h4 {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.app-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.app-footer li {
+  margin-bottom: var(--space-2);
+}
+
+.app-footer a {
+  color: var(--color-text-secondary);
+}
+
+.app-footer a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.footer-bottom {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.social-links a:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.social-links svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Welcome */
+.welcome {
+  min-height: calc(100vh - var(--header-height) - 260px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-4);
+}
+
+.welcome__inner {
+  max-width: 640px;
+  text-align: center;
+}
+
+.welcome__logo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-6);
+}
+
+.welcome__title {
+  font-size: var(--fs-3xl);
+  margin-bottom: var(--space-3);
+}
+
+.welcome__lead {
+  font-size: var(--fs-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+/* Sayfa içeriği */
+.page-content {
+  padding: var(--space-10) 0;
+}
+
+.page-content h1 {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-6);
+}
+
+.notice {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}

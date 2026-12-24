@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "DizinAtlas",
+    "description": "Yerel Dosya ve Klasör Ağacı Görüntüleyici"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "howToUse": "Nasıl Kullanılır?",
+    "faq": "SSS",
+    "privacy": "Gizlilik",
+    "about": "Hakkında"
+  },
+  "footer": {
+    "pages": "Sayfalar",
+    "social": "Sosyal Medya",
+    "rights": "Tüm hakları saklıdır.",
+    "developerDescription": "DizinAtlas, Engin ARSLAN tarafından geliştirilen ücretsiz ve gizlilik odaklı bir açık kaynak projesidir."
+  }
+}
