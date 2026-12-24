@@ -1014,3 +1014,155 @@
     height: 50px;
   }
 }
+
+/* İçerik sayfası ortalama */
+.doc-container {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Arka plan dokusu için yarı saydam kartlar */
+.doc-container .doc-section,
+.doc-container .card,
+.doc-container .step-card,
+.doc-container .privacy-card,
+.doc-container .dev-card,
+.doc-container .faq-item,
+.doc-container .feature-card {
+  background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Hero başlık ortalanmış */
+.doc-hero {
+  text-align: center;
+}
+
+.doc-hero__lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Geliştirici avatarı (img) */
+.dev-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--color-primary-soft);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+/* Sayfa başına dön butonu */
+.back-to-top {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 1040;
+
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-text-secondary);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+
+  transition: opacity var(--transition-base),
+              transform var(--transition-base),
+              visibility var(--transition-base),
+              background-color var(--transition-base),
+              color var(--transition-base),
+              border-color var(--transition-base);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Mobilde kenar boşlukları ve profesyonel görünüm */
+@media (max-width: 767.98px) {
+  .container,
+  .container-fluid {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .page-content {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-10);
+  }
+
+  .doc-hero {
+    text-align: left;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dev-card__body {
+    gap: var(--space-3);
+  }
+
+  .dev-card__avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 76px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .developer-fab {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .doc-hero__title {
+    font-size: 1.75rem;
+  }
+
+  .code-sample {
+    font-size: 0.78rem;
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 479.98px) {
+  .step-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .doc-section__title {
+    font-size: var(--fs-lg);
+  }
+}

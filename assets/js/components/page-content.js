@@ -1,24 +1,18 @@
 /**
  * İçerik sayfaları (About, How to Use, Privacy, FAQ).
  * Tüm metinler locales/*.json dosyalarından gelir.
- * Güvenli DOM API'leri kullanılır (innerHTML yok).
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
 
-function createHero({ eyebrow, title, lead }) {
+const DEVELOPER_AVATAR_URL = 'https://avatars.githubusercontent.com/u/155812612?v=4';
+
+function createHero({ title, lead }) {
   const hero = createEl('header', { className: 'doc-hero' });
-
-  if (eyebrow) {
-    const eb = createEl('span', { className: 'doc-hero__eyebrow' });
-    hero.append(eb);
-  }
-
   hero.append(
     createEl('h1', { className: 'doc-hero__title', text: title }),
     createEl('p', { className: 'doc-hero__lead', text: lead }),
   );
-
   return hero;
 }
 
@@ -34,21 +28,19 @@ function createSectionHeader(title, iconName) {
 }
 
 export function renderAboutPage({ t }) {
-  const container = createEl('div', { className: 'container page-content' });
+  const container = createEl('div', { className: 'container page-content doc-container' });
 
   container.append(createHero({
     title: t('pages.about.title'),
     lead: t('pages.about.lead'),
   }));
 
-  /* Amaç */
   const purpose = createEl('section', { className: 'doc-section' });
   purpose.append(
     createSectionHeader(t('pages.about.purposeTitle'), 'target'),
     createEl('p', { className: 'doc-text', text: t('pages.about.purposeText') }),
   );
 
-  /* Özellikler */
   const featureIcons = ['folder', 'listTree', 'search', 'copy', 'globe', 'sun'];
   const features = createEl('section', { className: 'doc-section' });
   features.append(createSectionHeader(t('pages.about.featuresTitle'), 'sparkles'));
@@ -66,21 +58,29 @@ export function renderAboutPage({ t }) {
   }
   features.append(featureGrid);
 
-  /* Teknik Yaklaşım */
   const tech = createEl('section', { className: 'doc-section' });
   tech.append(
     createSectionHeader(t('pages.about.techTitle'), 'cpu'),
     createEl('p', { className: 'doc-text', text: t('pages.about.techText') }),
   );
 
-  /* Geliştirici */
   const devSection = createEl('section', { className: 'doc-section' });
   devSection.append(createSectionHeader(t('pages.about.developerTitle'), 'user'));
 
   const devCard = createEl('div', { className: 'dev-card' });
   const devBody = createEl('div', { className: 'dev-card__body' });
-  const avatar = createEl('span', { className: 'dev-card__avatar' });
-  avatar.append(svgIcon('user', 26));
+
+  const avatar = createEl('img', {
+    className: 'dev-card__avatar',
+    attrs: {
+      src: DEVELOPER_AVATAR_URL,
+      alt: 'Engin ARSLAN',
+      width: '56',
+      height: '56',
+      loading: 'lazy',
+      decoding: 'async',
+    },
+  });
 
   const identity = createEl('div');
   identity.append(
@@ -114,7 +114,7 @@ export function renderAboutPage({ t }) {
 }
 
 export function renderHowToUsePage({ t }) {
-  const container = createEl('div', { className: 'container page-content' });
+  const container = createEl('div', { className: 'container page-content doc-container' });
 
   container.append(createHero({
     title: t('pages.howToUse.title'),
@@ -168,7 +168,7 @@ export function renderHowToUsePage({ t }) {
 }
 
 export function renderPrivacyPage({ t }) {
-  const container = createEl('div', { className: 'container page-content' });
+  const container = createEl('div', { className: 'container page-content doc-container' });
 
   container.append(createHero({
     title: t('pages.privacy.title'),
@@ -209,7 +209,7 @@ export function renderPrivacyPage({ t }) {
 }
 
 export function renderFaqPage({ t }) {
-  const container = createEl('div', { className: 'container page-content' });
+  const container = createEl('div', { className: 'container page-content doc-container' });
 
   container.append(createHero({
     title: t('pages.faq.title'),

@@ -10,6 +10,7 @@ import { createFilePicker } from './components/file-picker.js';
 import { createTreeState } from './core/directory-tree.js';
 import { createTreeView } from './components/tree-view.js';
 import { mountDeveloperMessage } from './components/developer-message.js';
+import { mountBackToTop } from './components/back-to-top.js';
 import { showSuccess, showError } from './components/notifications.js';
 import {
   renderAboutPage,
@@ -187,6 +188,7 @@ async function bootstrap() {
   renderLayout();
   renderStaticPage();
   mountDeveloperMessage();
+  mountBackToTop();
 }
 
 bootstrap().catch((err) => {
