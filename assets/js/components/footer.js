@@ -1,7 +1,7 @@
 /**
  * Ortak footer bileşeni.
- * Geliştirici bilgisi, sayfa bağlantıları ve sosyal medya
- * hesaplarını merkezi olarak oluşturur.
+ * Marka, sayfa bağlantıları, sosyal medya hesapları ve
+ * geliştirici bilgisini merkezi olarak oluşturur.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
@@ -62,6 +62,62 @@ function buildSocialLinks() {
   return wrapper;
 }
 
+function buildBrandBlock(t) {
+  const col = createEl('div', { className: 'col-12 col-lg-5' });
+
+  const brand = createEl('a', {
+    className: 'footer-brand',
+    attrs: { href: 'index.html' },
+  });
+  brand.append(
+    createEl('img', {
+      className: 'footer-brand__logo',
+      attrs: {
+        src: 'assets/images/favicon.svg',
+        alt: '',
+        'aria-hidden': 'true',
+        width: '24',
+        height: '24',
+      },
+    }),
+    createEl('span', { className: 'footer-brand__name', text: 'DizinAtlas' }),
+  );
+
+  const desc = createEl('p', {
+    className: 'footer-desc',
+    text: t('footer.developerDescription'),
+  });
+
+  col.append(brand, desc);
+  return col;
+}
+
+function buildPagesBlock(t) {
+  const col = createEl('div', { className: 'col-6 col-lg-3' });
+  col.append(createEl('h4', { text: t('footer.pages') }));
+
+  const list = createEl('ul');
+  FOOTER_PAGES.forEach((p) => {
+    const li = createEl('li');
+    const a = createEl('a', {
+      attrs: { href: p.href },
+      text: t(p.key),
+    });
+    li.append(a);
+    list.append(li);
+  });
+
+  col.append(list);
+  return col;
+}
+
+function buildSocialBlock(t) {
+  const col = createEl('div', { className: 'col-6 col-lg-4' });
+  col.append(createEl('h4', { text: t('footer.social') }));
+  col.append(buildSocialLinks());
+  return col;
+}
+
 export function createFooter({ t }) {
   const footer = createEl('footer', {
     className: 'app-footer',
@@ -71,40 +127,20 @@ export function createFooter({ t }) {
   const container = createEl('div', { className: 'container' });
   const row = createEl('div', { className: 'row g-4' });
 
-  const brandCol = createEl('div', { className: 'col-12 col-md-6' });
-  const brandTitle = createEl('h4', { text: 'DizinAtlas' });
-  const brandDesc = createEl('p', {
-    className: 'mb-0',
-    text: t('footer.developerDescription'),
-  });
-  brandCol.append(brandTitle, brandDesc);
-
-  const navCol = createEl('div', { className: 'col-12 col-md-3' });
-  const navTitle = createEl('h4', { text: t('footer.pages') });
-  const navList = createEl('ul');
-  FOOTER_PAGES.forEach((p) => {
-    const li = createEl('li');
-    const a = createEl('a', {
-      attrs: { href: p.href },
-      text: t(p.key),
-    });
-    li.append(a);
-    navList.append(li);
-  });
-  navCol.append(navTitle, navList);
-
-  const socialCol = createEl('div', { className: 'col-12 col-md-3' });
-  const socialTitle = createEl('h4', { text: t('footer.social') });
-  const social = buildSocialLinks();
-  socialCol.append(socialTitle, social);
-
-  row.append(brandCol, navCol, socialCol);
+  row.append(
+    buildBrandBlock(t),
+    buildPagesBlock(t),
+    buildSocialBlock(t),
+  );
 
   const bottom = createEl('div', { className: 'footer-bottom' });
-  const copy = createEl('span', {
+
+  const copyright = createEl('span', {
+    className: 'footer-copyright',
     text: `© ${new Date().getFullYear()} Engin ARSLAN — ${t('footer.rights')}`,
   });
-  bottom.append(copy);
+
+  bottom.append(copyright);
 
   container.append(row, bottom);
   footer.append(container);
