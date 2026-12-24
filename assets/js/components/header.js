@@ -1,6 +1,6 @@
 /**
  * Ortak header bileşeni.
- * Tüm etiketler dil sisteminden gelir.
+ * Dil butonu tıklandığında doğrudan TR/EN geçişi yapar.
  */
 
 import { NAV_ITEMS, getActivePageId } from './navigation.js';
@@ -21,8 +21,7 @@ function buildBrand() {
     },
   });
 
-  const text = createEl('span', { text: 'DizinAtlas' });
-  brand.append(logo, text);
+  brand.append(logo, createEl('span', { text: 'DizinAtlas' }));
   return brand;
 }
 
@@ -75,50 +74,31 @@ function buildThemeButton(t) {
   return btn;
 }
 
+/**
+ * Mevcut dili gösteren yuvarlak buton.
+ * Tıklandığında doğrudan diğer dile geçer.
+ */
 function buildLangButton(t, currentLang, onSelect) {
-  const wrapper = createEl('div', { className: 'dropdown' });
+  const nextLang = currentLang === 'tr' ? 'en' : 'tr';
+  const label = currentLang.toUpperCase();
 
   const btn = createEl('button', {
-    className: 'icon-btn',
+    className: 'icon-btn lang-btn',
     attrs: {
       type: 'button',
-      'data-bs-toggle': 'dropdown',
-      'aria-expanded': 'false',
       'aria-label': t('header.languageSelect'),
       title: t('header.languageSelect'),
     },
   });
-  btn.append(svgIcon('globe', 18));
+  btn.append(createEl('span', { className: 'lang-btn__label', text: label }));
 
-  const menu = createEl('ul', {
-    className: 'dropdown-menu dropdown-menu-end',
-    attrs: { 'aria-label': t('header.languageSelect') },
+  btn.addEventListener('click', () => {
+    if (typeof onSelect === 'function') {
+      onSelect(nextLang);
+    }
   });
 
-  const langs = [
-    { code: 'tr', label: 'Türkçe' },
-    { code: 'en', label: 'English' },
-  ];
-
-  langs.forEach((lang) => {
-    const li = createEl('li');
-    const a = createEl('a', {
-      className: `dropdown-item${lang.code === currentLang ? ' active' : ''}`,
-      attrs: { href: '#', 'data-lang': lang.code },
-      text: lang.label,
-    });
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (typeof onSelect === 'function' && lang.code !== currentLang) {
-        onSelect(lang.code);
-      }
-    });
-    li.append(a);
-    menu.append(li);
-  });
-
-  wrapper.append(btn, menu);
-  return wrapper;
+  return btn;
 }
 
 export function createHeader({ t, currentLang, onLangChange }) {
