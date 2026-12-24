@@ -6,10 +6,13 @@ import { initLanguage, setLanguage, getLanguage, t } from './services/language-s
 import { createHeader } from './components/header.js';
 import { createFooter } from './components/footer.js';
 import { createFilePicker } from './components/file-picker.js';
+import { createTreeState } from './core/directory-tree.js';
+import { createTreeView } from './components/tree-view.js';
 
 const THEME_STORAGE_KEY = 'dizinatlas:theme';
 
-let currentTree = null;
+let currentTreeState = null;
+let currentTreeView = null;
 
 function applyInitialTheme() {
   let stored = null;
@@ -53,13 +56,23 @@ function mountFilePicker() {
 }
 
 function handleTreeReady(result) {
-  currentTree = result;
-  console.info('Tarama tamamlandı:', {
-    kök: result.root.name,
-    dosya: result.stats.files,
-    klasör: result.stats.folders,
-    kaynak: result.source,
+  const main = document.querySelector('#app main');
+  if (!main) return;
+
+  currentTreeState = createTreeState(result.root);
+
+  const treeHost = document.createElement('div');
+  treeHost.id = 'tree-view-container';
+  treeHost.className = 'container py-4';
+
+  currentTreeView = createTreeView({
+    state: currentTreeState,
+    onClear: handleClearTree,
   });
+
+  treeHost.append(currentTreeView.element);
+
+  main.replaceChildren(treeHost);
 
   if (window.Swal) {
     window.Swal.fire({
@@ -72,6 +85,29 @@ function handleTreeReady(result) {
       position: 'bottom-end',
     });
   }
+}
+
+function handleClearTree() {
+  currentTreeState = null;
+  if (currentTreeView) {
+    currentTreeView.destroy();
+    currentTreeView = null;
+  }
+
+  const main = document.querySelector('#app main');
+  if (!main) return;
+
+  main.innerHTML = `
+    <section class="welcome">
+      <div class="welcome__inner">
+        <img src="assets/images/favicon.svg" alt="" class="welcome__logo" aria-hidden="true">
+        <h1 class="welcome__title">DizinAtlas</h1>
+        <div id="file-picker-container"></div>
+      </div>
+    </section>
+  `;
+
+  mountFilePicker();
 }
 
 function handlePickerError(error) {
