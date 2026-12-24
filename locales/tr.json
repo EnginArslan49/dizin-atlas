@@ -10,10 +10,63 @@
     "privacy": "Gizlilik",
     "about": "Hakkında"
   },
+  "header": {
+    "themeToggle": "Tema değiştir",
+    "languageSelect": "Dil seç",
+    "menuToggle": "Menüyü aç/kapat",
+    "mainNavigation": "Ana navigasyon"
+  },
   "footer": {
     "pages": "Sayfalar",
     "social": "Sosyal Medya",
     "rights": "Tüm hakları saklıdır.",
     "developerDescription": "DizinAtlas, Engin ARSLAN tarafından geliştirilen ücretsiz ve gizlilik odaklı bir açık kaynak projesidir."
+  },
+  "picker": {
+    "dropTitle": "Klasör seçin veya buraya sürükleyin",
+    "dropSubtitle": "Dosyalarınız cihazınızdan çıkmaz, içerikler okunmaz.",
+    "selectButton": "Klasör Seç",
+    "dropAriaLabel": "Klasör seçmek için tıklayın veya sürükleyip bırakın"
+  },
+  "tree": {
+    "searchPlaceholder": "Dosya veya klasör ara...",
+    "searchAriaLabel": "Ağaçta ara",
+    "extFilterAriaLabel": "Uzantıya göre filtrele",
+    "allFiles": "Tüm dosyalar",
+    "expandAll": "Genişlet",
+    "collapseAll": "Daralt",
+    "copyTree": "Ağacı Kopyala",
+    "downloadPng": "PNG İndir",
+    "clear": "Temizle",
+    "expandAllTitle": "Tümünü Genişlet",
+    "collapseAllTitle": "Tümünü Daralt",
+    "copyTreeTitle": "Ağaç Yapısını Kopyala",
+    "downloadPngTitle": "Görsel Olarak İndir (PNG)",
+    "clearTitle": "Ağacı Temizle",
+    "ariaLabel": "Dosya ve klasör ağacı",
+    "expand": "Genişlet",
+    "collapse": "Daralt",
+    "filesCount": "{count} dosya",
+    "foldersCount": "{count} klasör",
+    "resultsCount": "{count} sonuç gösteriliyor",
+    "topExtensions": "En sık uzantılar:",
+    "noResults": "Eşleşen dosya veya klasör bulunamadı.",
+    "signature": "Engin ARSLAN - DizinAtlas tarafından oluşturuldu"
+  },
+  "messages": {
+    "scanSuccessTitle": "Klasör tarandı",
+    "scanSuccessText": "{files} dosya, {folders} klasör bulundu.",
+    "copySuccess": "Ağaç yapısı kopyalandı.",
+    "copyError": "Panoya kopyalanamadı.",
+    "pngSuccess": "PNG görseli indirildi.",
+    "pngError": "Görsel oluşturulamadı.",
+    "errorTitle": "Hata",
+    "folderNotSelected": "Henüz bir klasör seçilmedi.",
+    "folderSelectError": "Klasör seçilemedi. Lütfen tekrar deneyin.",
+    "fileSystemUnsupported": "Tarayıcınız modern klasör seçimini desteklemiyor. Alternatif seçici kullanılacak.",
+    "noFolderDropped": "Lütfen bir klasör sürükleyip bırakın (dosya değil).",
+    "multipleFoldersDropped": "Lütfen yalnızca tek bir klasör sürükleyip bırakın.",
+    "emptyDrop": "Sürüklenen içerikte klasör bulunamadı.",
+    "dropUnsupported": "Bu tarayıcı sürükle-bırak klasör okumayı desteklemiyor. \"Klasör Seç\" butonunu kullanın."
   }
 }

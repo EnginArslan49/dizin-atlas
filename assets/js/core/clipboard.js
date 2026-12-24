@@ -1,14 +1,11 @@
 /**
  * Ağaç yapısını metin ve görsel olarak dışa aktarma.
- * Dosya içerikleri kesinlikle okunmaz; yalnızca isim ve hiyerarşi kullanılır.
+ * İmza metni dil sisteminden gelir.
  */
 
 import { getVisibleNodes } from './directory-tree.js';
+import { t } from '../services/language-service.js';
 
-/**
- * Görünür ağacı ASCII/Unicode ağaç metnine dönüştürür.
- * Yapay zekâ araçlarına yapıştırılmaya uygun düz metin üretir.
- */
 export function buildAsciiTree(state) {
   const nodes = getVisibleNodes(state);
   if (nodes.length === 0) return '';
@@ -42,22 +39,15 @@ export function buildAsciiTree(state) {
   }
 
   walk(root.id, '');
-
-  return `${lines.join('\n')}\n\n— Engin ARSLAN - DizinAtlas tarafından oluşturuldu`;
+  return `${lines.join('\n')}\n\n— ${t('tree.signature')}`;
 }
 
-/**
- * Metni panoya kopyalar. Clipboard API başarısız olursa
- * geçici textarea ile fallback dener.
- */
 export async function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
-    } catch (_) {
-      /* fallback'e düşülür */
-    }
+    } catch (_) {}
   }
 
   const textarea = document.createElement('textarea');
@@ -78,9 +68,6 @@ export async function copyText(text) {
   return success;
 }
 
-/**
- * Görünür ağacı SVG metnine dönüştürür.
- */
 export function buildTreeSvg(state) {
   const nodes = getVisibleNodes(state);
   if (nodes.length === 0) return '';
@@ -118,15 +105,12 @@ export function buildTreeSvg(state) {
   });
 
   const footerY = height - 14;
-  parts.push(`<text class="footer" x="${width - paddingX}" y="${footerY}" text-anchor="end">Engin ARSLAN - DizinAtlas tarafından oluşturuldu</text>`);
+  parts.push(`<text class="footer" x="${width - paddingX}" y="${footerY}" text-anchor="end">${esc(t('tree.signature'))}</text>`);
 
   parts.push('</svg>');
   return parts.join('\n');
 }
 
-/**
- * SVG metnini PNG'ye dönüştürüp indirir.
- */
 export async function downloadTreeAsPng(state, fileName = 'dizin-atlas-agac.png') {
   const svgText = buildTreeSvg(state);
   if (!svgText) return false;

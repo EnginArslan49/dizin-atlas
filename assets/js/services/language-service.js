@@ -2,6 +2,7 @@
  * Dil servisi.
  * JSON dosyalarından çeviri yükler, tarayıcı dili ve
  * localStorage tercihini dikkate alır.
+ * Eksik anahtarlar için güvenli fallback sağlar.
  */
 
 const LANG_STORAGE_KEY = 'dizinatlas:lang';
@@ -9,6 +10,7 @@ const DEFAULT_LANG = 'tr';
 const SUPPORTED = ['tr', 'en'];
 
 let translations = {};
+let fallbackTranslations = {};
 let currentLang = DEFAULT_LANG;
 
 async function loadTranslations(lang) {
@@ -31,6 +33,7 @@ function resolveInitialLang() {
 export async function initLanguage() {
   currentLang = resolveInitialLang();
   translations = await loadTranslations(currentLang);
+  fallbackTranslations = await loadTranslations(DEFAULT_LANG);
   document.documentElement.setAttribute('lang', currentLang);
   return currentLang;
 }
@@ -39,7 +42,6 @@ export async function setLanguage(lang) {
   if (!SUPPORTED.includes(lang)) return currentLang;
   currentLang = lang;
   translations = await loadTranslations(lang);
-  document.documentElement.setAttribute('lang', lang);
   try {
     window.localStorage.setItem(LANG_STORAGE_KEY, lang);
   } catch (_) {}
@@ -50,15 +52,35 @@ export function getLanguage() {
   return currentLang;
 }
 
-export function t(key, fallback = '') {
+/**
+ * Anahtarı çözer ve {param} yer tutucularını değiştirir.
+ * Çeviri bulunamazsa varsayılan dile, o da yoksa anahtara döner.
+ */
+export function t(key, params = {}) {
+  const resolved = resolveKey(translations, key)
+    ?? resolveKey(fallbackTranslations, key)
+    ?? key;
+
+  if (typeof resolved !== 'string') return key;
+
+  return resolved.replace(/\{(\w+)\}/g, (_, name) => {
+    if (params && Object.prototype.hasOwnProperty.call(params, name)) {
+      return String(params[name]);
+    }
+    return `{${name}}`;
+  });
+}
+
+function resolveKey(source, key) {
+  if (!source) return undefined;
   const parts = key.split('.');
-  let value = translations;
+  let value = source;
   for (const part of parts) {
     if (value && typeof value === 'object' && part in value) {
       value = value[part];
     } else {
-      return fallback || key;
+      return undefined;
     }
   }
-  return typeof value === 'string' ? value : (fallback || key);
+  return typeof value === 'string' ? value : undefined;
 }

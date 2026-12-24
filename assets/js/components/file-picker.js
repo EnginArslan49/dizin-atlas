@@ -1,10 +1,10 @@
 /**
  * Klasör seçme ve sürükle-bırak arayüz bileşeni.
- * Buton + drag-drop alanı oluşturur; tarama sonucunu
- * üst katmana callback ile iletir.
+ * Etiketler dil sisteminden gelir.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
+import { t } from '../services/language-service.js';
 import {
   isFileSystemAccessSupported,
   pickDirectory,
@@ -21,7 +21,7 @@ export function createFilePicker({ onTreeReady, onError, onProgress }) {
     attrs: {
       role: 'button',
       tabindex: '0',
-      'aria-label': 'Klasör seçmek için tıklayın veya sürükleyip bırakın',
+      'aria-label': t('picker.dropAriaLabel'),
     },
   });
 
@@ -30,19 +30,22 @@ export function createFilePicker({ onTreeReady, onError, onProgress }) {
 
   const title = createEl('h2', {
     className: 'drop-zone__title',
-    text: 'Klasör seçin veya buraya sürükleyin',
+    text: t('picker.dropTitle'),
   });
 
   const subtitle = createEl('p', {
     className: 'drop-zone__subtitle',
-    text: 'Dosyalarınız cihazınızdan çıkmaz, içerikler okunmaz.',
+    text: t('picker.dropSubtitle'),
   });
 
   const button = createEl('button', {
     className: 'btn btn-primary',
     attrs: { type: 'button' },
   });
-  button.append(svgIcon('folder', 18), createEl('span', { text: 'Klasör Seç' }));
+  button.append(
+    svgIcon('folder', 18),
+    createEl('span', { text: t('picker.selectButton') }),
+  );
 
   dropZone.append(iconWrap, title, subtitle, button);
 

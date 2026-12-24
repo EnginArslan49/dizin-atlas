@@ -1,5 +1,6 @@
 /**
- * Ortak header bileşeni (Bootstrap 5 uyumlu).
+ * Ortak header bileşeni.
+ * Tüm etiketler dil sisteminden gelir.
  */
 
 import { NAV_ITEMS, getActivePageId } from './navigation.js';
@@ -40,7 +41,7 @@ function buildNavList(t) {
         href: item.href,
         ...(item.id === activeId ? { 'aria-current': 'page' } : {}),
       },
-      text: t(key, item.id),
+      text: t(key),
     });
     li.append(link);
     list.append(li);
@@ -49,10 +50,14 @@ function buildNavList(t) {
   return list;
 }
 
-function buildThemeButton() {
+function buildThemeButton(t) {
   const btn = createEl('button', {
     className: 'icon-btn',
-    attrs: { type: 'button', 'aria-label': 'Tema değiştir', title: 'Tema değiştir' },
+    attrs: {
+      type: 'button',
+      'aria-label': t('header.themeToggle'),
+      title: t('header.themeToggle'),
+    },
   });
 
   const theme = document.documentElement.getAttribute('data-theme');
@@ -70,7 +75,7 @@ function buildThemeButton() {
   return btn;
 }
 
-function buildLangButton(currentLang, onSelect) {
+function buildLangButton(t, currentLang, onSelect) {
   const wrapper = createEl('div', { className: 'dropdown' });
 
   const btn = createEl('button', {
@@ -79,15 +84,15 @@ function buildLangButton(currentLang, onSelect) {
       type: 'button',
       'data-bs-toggle': 'dropdown',
       'aria-expanded': 'false',
-      'aria-label': 'Dil seç',
-      title: 'Dil seç',
+      'aria-label': t('header.languageSelect'),
+      title: t('header.languageSelect'),
     },
   });
   btn.append(svgIcon('globe', 18));
 
   const menu = createEl('ul', {
     className: 'dropdown-menu dropdown-menu-end',
-    attrs: { 'aria-label': 'Dil seçenekleri' },
+    attrs: { 'aria-label': t('header.languageSelect') },
   });
 
   const langs = [
@@ -125,7 +130,7 @@ export function createHeader({ t, currentLang, onLangChange }) {
   const container = createEl('div', { className: 'container' });
   const nav = createEl('nav', {
     className: 'navbar navbar-expand-lg',
-    attrs: { 'aria-label': 'Ana navigasyon' },
+    attrs: { 'aria-label': t('header.mainNavigation') },
   });
 
   const brand = buildBrand();
@@ -138,7 +143,7 @@ export function createHeader({ t, currentLang, onLangChange }) {
       'data-bs-target': '#mainNav',
       'aria-controls': 'mainNav',
       'aria-expanded': 'false',
-      'aria-label': 'Menüyü aç/kapat',
+      'aria-label': t('header.menuToggle'),
     },
   });
   toggler.append(createEl('span', { className: 'navbar-toggler-icon' }));
@@ -150,7 +155,10 @@ export function createHeader({ t, currentLang, onLangChange }) {
 
   const navList = buildNavList(t);
   const actions = createEl('div', { className: 'app-header__actions' });
-  actions.append(buildThemeButton(), buildLangButton(currentLang, onLangChange));
+  actions.append(
+    buildThemeButton(t),
+    buildLangButton(t, currentLang, onLangChange),
+  );
 
   collapse.append(navList, actions);
   nav.append(brand, toggler, collapse);

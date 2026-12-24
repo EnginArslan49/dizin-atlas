@@ -71,14 +71,16 @@ function handleTreeReady(result) {
   });
 
   treeHost.append(currentTreeView.element);
-
   main.replaceChildren(treeHost);
 
   if (window.Swal) {
     window.Swal.fire({
       icon: 'success',
-      title: 'Klasör tarandı',
-      text: `${result.stats.files} dosya, ${result.stats.folders} klasör bulundu.`,
+      title: t('messages.scanSuccessTitle'),
+      text: t('messages.scanSuccessText', {
+        files: result.stats.files,
+        folders: result.stats.folders,
+      }),
       timer: 2200,
       showConfirmButton: false,
       toast: true,
@@ -112,18 +114,18 @@ function handleClearTree() {
 
 function handlePickerError(error) {
   const code = error && error.message ? error.message : 'UNKNOWN';
-  let message = 'Klasör seçilemedi. Lütfen tekrar deneyin.';
+  let message = t('messages.folderSelectError');
 
   if (code === 'FILE_SYSTEM_API_UNSUPPORTED') {
-    message = 'Tarayıcınız modern klasör seçimini desteklemiyor. Alternatif seçici kullanılacak.';
+    message = t('messages.fileSystemUnsupported');
   } else if (code === 'NO_FOLDER') {
-    message = 'Lütfen bir klasör sürükleyip bırakın (dosya değil).';
+    message = t('messages.noFolderDropped');
   } else if (code === 'MULTIPLE_FOLDERS') {
-    message = 'Lütfen yalnızca tek bir klasör sürükleyip bırakın.';
+    message = t('messages.multipleFoldersDropped');
   } else if (code === 'EMPTY_DROP') {
-    message = 'Sürüklenen içerikte klasör bulunamadı.';
+    message = t('messages.emptyDrop');
   } else if (code === 'DROP_UNSUPPORTED') {
-    message = 'Bu tarayıcı sürükle-bırak klasör okumayı desteklemiyor. "Klasör Seç" butonunu kullanın.';
+    message = t('messages.dropUnsupported');
   }
 
   console.error('Dosya seçici hatası:', error);
@@ -131,7 +133,7 @@ function handlePickerError(error) {
   if (window.Swal) {
     window.Swal.fire({
       icon: 'error',
-      title: 'Hata',
+      title: t('messages.errorTitle'),
       text: message,
       toast: true,
       position: 'bottom-end',
@@ -143,7 +145,24 @@ function handlePickerError(error) {
 
 async function handleLanguageChange(lang) {
   await setLanguage(lang);
+
+  const main = document.querySelector('#app main');
+  const isTreeMode = Boolean(currentTreeState);
   renderLayout();
+
+  if (isTreeMode && main && currentTreeView) {
+    const treeHost = document.getElementById('tree-view-container');
+    if (treeHost) {
+      currentTreeView.destroy();
+      currentTreeView = createTreeView({
+        state: currentTreeState,
+        onClear: handleClearTree,
+      });
+      treeHost.replaceChildren(currentTreeView.element);
+    }
+  } else if (main) {
+    mountFilePicker();
+  }
 }
 
 async function bootstrap() {

@@ -10,10 +10,63 @@
     "privacy": "Privacy",
     "about": "About"
   },
+  "header": {
+    "themeToggle": "Toggle theme",
+    "languageSelect": "Select language",
+    "menuToggle": "Toggle menu",
+    "mainNavigation": "Main navigation"
+  },
   "footer": {
     "pages": "Pages",
     "social": "Social Media",
     "rights": "All rights reserved.",
     "developerDescription": "DizinAtlas is a free and privacy-focused open source project developed by Engin ARSLAN."
+  },
+  "picker": {
+    "dropTitle": "Select a folder or drop it here",
+    "dropSubtitle": "Your files never leave your device and their contents are never read.",
+    "selectButton": "Select Folder",
+    "dropAriaLabel": "Click to select a folder or drag and drop"
+  },
+  "tree": {
+    "searchPlaceholder": "Search file or folder...",
+    "searchAriaLabel": "Search in tree",
+    "extFilterAriaLabel": "Filter by extension",
+    "allFiles": "All files",
+    "expandAll": "Expand",
+    "collapseAll": "Collapse",
+    "copyTree": "Copy Tree",
+    "downloadPng": "Download PNG",
+    "clear": "Clear",
+    "expandAllTitle": "Expand All",
+    "collapseAllTitle": "Collapse All",
+    "copyTreeTitle": "Copy Tree Structure",
+    "downloadPngTitle": "Download as Image (PNG)",
+    "clearTitle": "Clear Tree",
+    "ariaLabel": "File and folder tree",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "filesCount": "{count} files",
+    "foldersCount": "{count} folders",
+    "resultsCount": "{count} results shown",
+    "topExtensions": "Top extensions:",
+    "noResults": "No matching files or folders found.",
+    "signature": "Created by Engin ARSLAN - DizinAtlas"
+  },
+  "messages": {
+    "scanSuccessTitle": "Folder scanned",
+    "scanSuccessText": "{files} files, {folders} folders found.",
+    "copySuccess": "Tree structure copied.",
+    "copyError": "Could not copy to clipboard.",
+    "pngSuccess": "PNG image downloaded.",
+    "pngError": "Could not generate image.",
+    "errorTitle": "Error",
+    "folderNotSelected": "No folder selected yet.",
+    "folderSelectError": "Could not select folder. Please try again.",
+    "fileSystemUnsupported": "Your browser does not support modern folder selection. Alternative picker will be used.",
+    "noFolderDropped": "Please drop a folder (not a file).",
+    "multipleFoldersDropped": "Please drop only one folder.",
+    "emptyDrop": "No folder found in the dropped content.",
+    "dropUnsupported": "This browser does not support drag-and-drop folder reading. Use the \"Select Folder\" button."
   }
 }
