@@ -25,7 +25,7 @@
   "picker": {
     "dropTitle": "Klasör seçin veya buraya sürükleyin",
     "dropSubtitle": "Dosyalarınız cihazınızdan çıkmaz, içerikler okunmaz.",
-    "selectButton": " Klasör Seç",
+    "selectButton": "Klasör Seç",
     "dropAriaLabel": "Klasör seçmek için tıklayın veya sürükleyip bırakın"
   },
   "tree": {
@@ -82,5 +82,79 @@
     "closeButton": "Kapat",
     "githubButton": "GitHub Deposu",
     "githubUrl": "https://github.com/EnginArslan49/dizin-atlas"
+  },
+  "pages": {
+    "about": {
+      "title": "Hakkında",
+      "lead": "DizinAtlas'ın amacı, teknik yaklaşımı ve geliştiricisi hakkında bilgiler.",
+      "purposeTitle": "Amaç",
+      "purposeText": "DizinAtlas, yazılım geliştiricilerin proje dizinlerini hızlıca inceleyebilmeleri ve bu yapıları yapay zekâ araçlarına kolayca aktarabilmeleri için geliştirilmiştir. Karmaşık klasör ağaçlarını okunabilir, kopyalanabilir ve görselleştirilebilir bir biçimde sunar.",
+      "featuresTitle": "Öne Çıkan Özellikler",
+      "feature1": "Yerel klasör seçimi ve sürükle-bırak desteği",
+      "feature2": "Etkileşimli ağaç görünümü, genişletme ve daraltma",
+      "feature3": "Dosya ve klasör arama, uzantıya göre filtreleme",
+      "feature4": "Tek tıkla panoya kopyalama ve PNG dışa aktarma",
+      "feature5": "Türkçe ve İngilizce dil desteği",
+      "feature6": "Light ve Dark tema seçenekleri",
+      "techTitle": "Teknik Yaklaşım",
+      "techText": "DizinAtlas tamamen istemci tarafında çalışır. Sunucu, veritabanı veya kullanıcı hesabı gerektirmez. Dosya içerikleri okunmaz; yalnızca isim ve boyut bilgileri işlenir. HTML5, CSS3 ve Vanilla JavaScript (ES6+) kullanılarak geliştirilmiştir.",
+      "developerTitle": "Geliştirici",
+      "developerText": "DizinAtlas, Engin ARSLAN tarafından geliştirilen ücretsiz ve gizlilik odaklı bir açık kaynak projesidir. MIT lisansı altında sunulmaktadır.",
+      "githubButton": "GitHub Deposu"
+    },
+    "howToUse": {
+      "title": "Nasıl Kullanılır?",
+      "lead": "DizinAtlas'ı birkaç adımda kullanmaya başlayın.",
+      "step1Title": "1. Klasör Seçin",
+      "step1Text": "Ana sayfadaki \"Klasör Seç\" butonuna tıklayın veya klasörü doğrudan sürükleyip bırakın. Tarayıcı yalnızca salt okunur erişim izni ister.",
+      "step2Title": "2. Ağacı İnceleyin",
+      "step2Text": "Klasör başındaki oklarla genişletip daraltabilir, \"Genişlet\" ve \"Daralt\" butonlarıyla tüm yapıyı tek seferde açıp kapatabilirsiniz.",
+      "step3Title": "3. Arayın ve Filtreleyin",
+      "step3Text": "Arama kutusuna dosya veya klasör adı yazın. Uzantı menüsünden .js, .html, .css gibi filtreler seçerek sonuçları daraltabilirsiniz.",
+      "step4Title": "4. Kopyalayın veya İndirin",
+      "step4Text": "\"Ağacı Kopyala\" butonu ile ağaç yapısını panoya kopyalayın. \"PNG İndir\" butonu ile yüksek çözünürlüklü görsel olarak indirin.",
+      "step5Title": "5. Dil ve Tema",
+      "step5Text": "Sağ üstteki TR/EN butonuyla dili, ay/güneş ikonuyla temayı değiştirebilirsiniz. Tercihleriniz tarayıcınızda saklanır.",
+      "exampleTitle": "Örnek Kopyalama Çıktısı",
+      "exampleText": "\"Ağacı Kopyala\" butonuna bastığınızda aşağıdaki gibi bir metin elde edersiniz:"
+    },
+    "privacy": {
+      "title": "Gizlilik ve KVKK",
+      "lead": "DizinAtlas'ın veri işleme yaklaşımı ve gizlilik ilkeleri.",
+      "introTitle": "Temel İlke",
+      "introText": "DizinAtlas, dosyalarınızı ve proje içeriklerinizi cihazınızın dışına aktarmaz. Herhangi bir sunucuya veri gönderilmez. Tüm işlemler doğrudan tarayıcınızda gerçekleştirilir.",
+      "noUploadTitle": "Dosyalar Sunucuya Yüklenmez",
+      "noUploadText": "Uygulama herhangi bir backend, veritabanı veya sunucu tarafı dosya işleme mekanizması kullanmaz. Seçtiğiniz klasörler yalnızca tarayıcı belleğinde işlenir.",
+      "noReadTitle": "Dosya İçerikleri Okunmaz",
+      "noReadText": "DizinAtlas yalnızca dosya ve klasör isimleri ile boyut bilgilerini alır. Dosya içerikleri kesinlikle okunmaz ve işlenmez.",
+      "noWriteTitle": "Dosya Sistemi Değiştirilmez",
+      "noWriteText": "Uygulama bilgisayarınızdaki dosyalara yazma, silme, taşıma veya değiştirme işlemi yapmaz. Dosya sistemi izinleri yalnızca okuma amacıyla istenir.",
+      "storageTitle": "Tarayıcıda Saklanan Bilgiler",
+      "storageText": "Yalnızca tema tercihiniz, dil tercihiniz ve geliştirici mesajını görüntüleyip görüntülemediğiniz bilgisi tarayıcınızın localStorage alanında saklanır. Bu veriler tarayıcınızdan çıkmaz.",
+      "permissionTitle": "İzinler",
+      "permissionText": "Klasör seçimi sırasında tarayıcı salt okunur erişim izni ister. Bu izin yalnızca seçtiğiniz klasör için geçerlidir ve tarayıcı ayarlarınızdan istediğiniz zaman kaldırılabilir.",
+      "kvkkTitle": "KVKK Bilgilendirmesi",
+      "kvkkText": "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında: DizinAtlas kişisel veri toplamaz, işlemez ve saklamaz. Herhangi bir sunucuya veri aktarımı yapılmadığından veri sorumlusu yükümlülüğü kapsamında işlenen bir kişisel veri bulunmamaktadır."
+    },
+    "faq": {
+      "title": "Sıkça Sorulan Sorular",
+      "lead": "DizinAtlas hakkında merak edilenler ve yanıtları.",
+      "q1": "DizinAtlas ücretsiz mi?",
+      "a1": "Evet. DizinAtlas tamamen ücretsizdir ve MIT lisansı altında açık kaynak olarak sunulmaktadır. Herhangi bir ücret, abonelik veya reklam içermez.",
+      "q2": "Dosyalarım internete yükleniyor mu?",
+      "a2": "Hayır. DizinAtlas sunucusuz çalışır. Dosyalarınız veya klasör bilgileriniz hiçbir sunucuya gönderilmez. Tüm işlemler tarayıcınızda gerçekleşir.",
+      "q3": "Dosyalarım değiştiriliyor veya siliniyor mu?",
+      "a3": "Hayır. Uygulama yalnızca salt okunur erişim kullanır. Dosya içerikleri okunmaz, dosyalar değiştirilmez, taşınmaz veya silinmez.",
+      "q4": "Hangi tarayıcıları destekliyor?",
+      "a4": "Chrome 86+, Edge 86+, Firefox ve Safari desteklenir. Modern klasör seçimi için File System Access API destekleyen Chrome ve Edge önerilir. Diğer tarayıcılarda alternatif seçici devreye girer.",
+      "q5": "Klasör seçimi neden izin istiyor?",
+      "a5": "Tarayıcı güvenlik kuralları gereği, dosyalarınıza erişmek için açık kullanıcı izni gerekir. Bu izin yalnızca okuma amaçlıdır ve seçtiğiniz klasörle sınırlıdır.",
+      "q6": "Dosya ağacını nasıl kopyalayabilirim?",
+      "a6": "\"Ağacı Kopyala\" butonuna tıklayın. Ağaç yapısı Unicode karakterlerle panoya kopyalanır. Bu metni doğrudan yapay zekâ araçlarına yapıştırabilirsiniz.",
+      "q7": "Büyük projelerde kullanılabilir mi?",
+      "a7": "Evet. DizinAtlas lazy rendering ve optimize arama kullanır. Binlerce dosya içeren projelerde bile akıcı çalışır. Çok büyük dizinlerde tarama işlemi birkaç saniye sürebilir.",
+      "q8": "Uygulama neden bazı tarayıcılarda farklı çalışıyor?",
+      "a8": "Tarayıcıların dosya sistemi erişim yetenekleri farklıdır. File System Access API desteklenmediğinde uygulama otomatik olarak alternatif yönteme geçer. Bu durumda sürükle-bırak desteği sınırlı olabilir."
+    }
   }
 }

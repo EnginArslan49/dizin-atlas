@@ -11,9 +11,20 @@ import { createTreeState } from './core/directory-tree.js';
 import { createTreeView } from './components/tree-view.js';
 import { mountDeveloperMessage } from './components/developer-message.js';
 import { showSuccess, showError } from './components/notifications.js';
+import {
+  renderAboutPage,
+  renderHowToUsePage,
+  renderPrivacyPage,
+  renderFaqPage,
+} from './components/page-content.js';
 
 let currentTreeState = null;
 let currentTreeView = null;
+
+function getPageId() {
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+  return path.replace('.html', '');
+}
 
 function renderLayout() {
   const root = document.getElementById('app');
@@ -31,6 +42,30 @@ function renderLayout() {
 
   root.prepend(header);
   root.append(footer);
+}
+
+function renderStaticPage() {
+  const main = document.querySelector('#app main');
+  if (!main) return;
+
+  const pageId = getPageId();
+
+  switch (pageId) {
+    case 'about':
+      main.replaceChildren(renderAboutPage({ t }));
+      break;
+    case 'how-to-use':
+      main.replaceChildren(renderHowToUsePage({ t }));
+      break;
+    case 'privacy':
+      main.replaceChildren(renderPrivacyPage({ t }));
+      break;
+    case 'faq':
+      main.replaceChildren(renderFaqPage({ t }));
+      break;
+    default:
+      mountFilePicker();
+  }
 }
 
 function mountFilePicker() {
@@ -120,11 +155,13 @@ function handlePickerError(error) {
 async function handleLanguageChange(lang) {
   await setLanguage(lang);
 
-  const main = document.querySelector('#app main');
-  const isTreeMode = Boolean(currentTreeState);
+  const pageId = getPageId();
+  const isHome = !pageId || pageId === 'index';
+  const isTreeMode = isHome && Boolean(currentTreeState);
+
   renderLayout();
 
-  if (isTreeMode && main && currentTreeView) {
+  if (isTreeMode && currentTreeView) {
     const treeHost = document.getElementById('tree-view-container');
     if (treeHost) {
       currentTreeView.destroy();
@@ -134,8 +171,13 @@ async function handleLanguageChange(lang) {
       });
       treeHost.replaceChildren(currentTreeView.element);
     }
-  } else if (main) {
+    return;
+  }
+
+  if (isHome) {
     mountFilePicker();
+  } else {
+    renderStaticPage();
   }
 }
 
@@ -143,7 +185,7 @@ async function bootstrap() {
   initTheme();
   await initLanguage();
   renderLayout();
-  mountFilePicker();
+  renderStaticPage();
   mountDeveloperMessage();
 }
 
