@@ -1,14 +1,13 @@
 /**
  * Tema yöneticisi.
- * - Varsayılan tema: light
+ * - Varsayılan tema: dark
  * - Kullanıcı tercihi localStorage üzerinde saklanır
- * - Sistem teması otomatik algılanmaz; kullanıcı seçimi esastır
  */
 
 import { getItem, setItem } from '../services/storage-service.js';
 
 const THEME_KEY = 'theme';
-const DEFAULT_THEME = 'light';
+const DEFAULT_THEME = 'dark';
 const VALID_THEMES = ['light', 'dark'];
 
 let listeners = [];
