@@ -1,7 +1,5 @@
  <div align="center">
 
-<img src="assets/images/logo.svg" alt="DizinAtlas Logo" width="250">
-
 # DizinAtlas
 
 ### Yerel Dosya ve Klasör Ağacı Görüntüleyici
