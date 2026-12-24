@@ -25,7 +25,7 @@
   "picker": {
     "dropTitle": "Klasör seçin veya buraya sürükleyin",
     "dropSubtitle": "Dosyalarınız cihazınızdan çıkmaz, içerikler okunmaz.",
-    "selectButton": "Klasör Seç",
+    "selectButton": " Klasör Seç",
     "dropAriaLabel": "Klasör seçmek için tıklayın veya sürükleyip bırakın"
   },
   "tree": {
@@ -71,15 +71,16 @@
   },
   "developer": {
     "buttonAriaLabel": "Geliştirici mesajı",
-    "modalTitle": "Geliştirici Mesajı",
+    "modalTitle": "DizinAtlas Hakkında",
     "developerName": "Engin ARSLAN",
-    "greeting": "Merhaba!",
-    "body1": "DizinAtlas'ı geliştirmekten büyük mutluluk duydum. Bu proje tamamen ücretsizdir ve açık kaynak olarak sunulmuştur.",
-    "body2": "Amacım, geliştiricilerin proje dizinlerini hızlıca inceleyebilmesini ve yapay zekâ araçlarına kolayca aktarabilmesini sağlamaktı.",
-    "body3": "Gizliliğinize büyük önem veriyorum. Dosyalarınız asla cihazınızdan çıkmaz, hiçbir veri sunucuya gönderilmez. Tüm işlemler tarayıcınızda gerçekleşir.",
-    "body4": "Geri bildirimleriniz, önerileriniz veya katkılarınız benim için çok değerli. GitHub üzerinden benimle iletişime geçebilirsiniz.",
-    "thanks": "DizinAtlas'ı tercih ettiğiniz için teşekkür ederim.",
-    "closeButton": "Anladım, teşekkürler",
-    "githubButton": "GitHub'da Görüntüle"
+    "greeting": "",
+    "body1": "DizinAtlas, yazılım geliştiricilerin proje dizinlerini kolayca analiz etmelerini, dosya yapılarını görüntülemelerini ve proje içeriklerini yapay zekâ araçlarına uygun biçimde aktarmalarını kolaylaştırmak amacıyla geliştirilmiş ücretsiz ve açık kaynaklı bir araçtır.",
+    "body2": "Projenin temel önceliklerinden biri gizliliktir. DizinAtlas, dosyalarınızı ve proje içeriklerinizi cihazınızın dışına aktarmaz. Herhangi bir sunucuya veri gönderilmez; tüm işlemler doğrudan tarayıcınızda gerçekleştirilir.",
+    "body3": "DizinAtlas'ın gelişimine katkıda bulunmak, önerilerinizi paylaşmak veya karşılaştığınız sorunları bildirmek için GitHub deposunu ziyaret edebilirsiniz. Her türlü geri bildirim ve katkı, projenin gelişimine değer katacaktır.",
+    "body4": "DizinAtlas'ı kullandığınız ve açık kaynak ekosistemine katkı sunduğunuz için teşekkür ederim.",
+    "thanks": "Saygılarımla,",
+    "closeButton": "Kapat",
+    "githubButton": "GitHub Deposu",
+    "githubUrl": "https://github.com/EnginArslan49/dizin-atlas"
   }
 }

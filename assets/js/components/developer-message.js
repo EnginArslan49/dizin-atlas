@@ -2,10 +2,12 @@
  * Engin ARSLAN geliştirici mesajı bileşeni.
  *
  * Davranış:
- * - Sağ alt köşede yuvarlak mavi bir buton görünür.
- * - Tıklanınca profesyonel bir SweetAlert2 modalı açar.
- * - Kullanıcı modalı açıp kapattıktan sonra buton bir daha
- *   gösterilmez; durum localStorage'da saklanır.
+ * - Ekranın sol alt köşesinde yuvarlak mavi buton olarak durur.
+ * - Tıklanınca TR/EN aktif dile göre profesyonel modal açar.
+ * - Modalda "GitHub Deposu" ve "Kapat" butonları bulunur.
+ * - Modal dışına tıklansa bile buton kaybolmaz.
+ * - Yalnızca "Kapat" butonuna basıldığında buton kaldırılır
+ *   ve durum localStorage'da saklanır.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
@@ -23,19 +25,19 @@ export function markDeveloperMessageSeen() {
 }
 
 export function openDeveloperMessage() {
-  if (!window.Swal) return Promise.resolve();
+  if (!window.Swal) return Promise.resolve({ isConfirmed: false });
 
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const githubUrl = t('developer.githubUrl');
 
   const bodyHtml = `
     <div class="dev-message">
-      <p class="dev-message__greeting">${t('developer.greeting')} 👋</p>
       <p>${t('developer.body1')}</p>
       <p>${t('developer.body2')}</p>
       <p>${t('developer.body3')}</p>
       <p>${t('developer.body4')}</p>
       <p class="dev-message__thanks">${t('developer.thanks')}</p>
-      <p class="dev-message__signature">— <strong>${t('developer.developerName')}</strong></p>
+      <p class="dev-message__signature"><strong>${t('developer.developerName')}</strong></p>
     </div>
   `;
 
@@ -47,6 +49,8 @@ export function openDeveloperMessage() {
     confirmButtonText: t('developer.closeButton'),
     cancelButtonText: t('developer.githubButton'),
     reverseButtons: true,
+    allowOutsideClick: true,
+    allowEscapeKey: true,
     focusConfirm: true,
     customClass: {
       popup: dark ? 'swal-dizin-modal swal-dizin-dark' : 'swal-dizin-modal swal-dizin-light',
@@ -55,11 +59,16 @@ export function openDeveloperMessage() {
       htmlContainer: 'dev-message__container',
     },
     buttonsStyling: false,
-  }).then((result) => {
-    if (result.dismiss === window.Swal.DismissReason.cancel) {
-      window.open('https://github.com/EnginArslan49?tab=repositories', '_blank', 'noopener,noreferrer');
-    }
-    return result;
+    didOpen: (popup) => {
+      const cancelBtn = popup.querySelector('.swal2-cancel');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          window.open(githubUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    },
   });
 }
 
@@ -77,10 +86,13 @@ export function mountDeveloperMessage() {
   btn.append(svgIcon('chat', 22));
 
   btn.addEventListener('click', async () => {
-    await openDeveloperMessage();
-    markDeveloperMessageSeen();
-    btn.classList.add('developer-fab--leaving');
-    window.setTimeout(() => btn.remove(), 300);
+    const result = await openDeveloperMessage();
+
+    if (result && result.isConfirmed) {
+      markDeveloperMessageSeen();
+      btn.classList.add('developer-fab--leaving');
+      window.setTimeout(() => btn.remove(), 300);
+    }
   });
 
   document.body.appendChild(btn);

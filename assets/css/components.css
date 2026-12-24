@@ -505,10 +505,10 @@
   line-height: 1;
 }
 
-/* Geliştirici mesajı – yüzen aksiyon butonu */
+/* Geliştirici mesajı – yüzen aksiyon butonu (sol alt) */
 .developer-fab {
   position: fixed;
-  right: var(--space-5);
+  left: var(--space-5);
   bottom: var(--space-5);
   z-index: 1040;
 
@@ -637,4 +637,28 @@
 
 .swal-dizin-dark .dev-message__signature {
   color: #cbd5e1;
+}
+
+.swal-dizin-modal .dev-message__thanks {
+  margin-top: var(--space-4) !important;
+  font-style: normal;
+  font-weight: var(--fw-semibold);
+  color: inherit;
+}
+
+.swal-dizin-modal .dev-message__signature {
+  margin-top: var(--space-1) !important;
+  text-align: left;
+  font-size: var(--fs-base);
+  color: inherit;
+}
+
+.swal-dizin-modal .swal2-actions .btn-outline-secondary {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .swal-dizin-modal .swal2-actions .btn-outline-secondary {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-strong);
 }
