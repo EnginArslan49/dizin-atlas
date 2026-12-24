@@ -124,8 +124,6 @@ function handleClearTree() {
   main.innerHTML = `
     <section class="welcome">
       <div class="welcome__inner">
-        <img src="assets/images/favicon.svg" alt="" class="welcome__logo" aria-hidden="true">
-        <h1 class="welcome__title">DizinAtlas</h1>
         <div id="file-picker-container"></div>
       </div>
     </section>

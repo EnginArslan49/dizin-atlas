@@ -22,11 +22,13 @@
     "rights": "All rights reserved.",
     "developerDescription": "DizinAtlas is a free and privacy-focused open source project developed by Engin ARSLAN."
   },
-  "picker": {
+    "picker": {
     "dropTitle": "Select a folder or drop it here",
     "dropSubtitle": "Your files never leave your device and their contents are never read.",
     "selectButton": "Select Folder",
-    "dropAriaLabel": "Click to select a folder or drag and drop"
+    "dropAriaLabel": "Click to select a folder or drag and drop",
+    "summaryTitle": "Export your project tree to AI in seconds",
+    "summaryText": "DizinAtlas lets you inspect the file and folder structure of any folder on your computer as an interactive tree right in your browser. Pick or drop your folder, copy the tree to your clipboard with one click, or download it as a PNG image. No installation, your data never leaves your device."
   },
   "tree": {
     "searchPlaceholder": "Search file or folder...",

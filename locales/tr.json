@@ -22,11 +22,13 @@
     "rights": "Tüm hakları saklıdır.",
     "developerDescription": "DizinAtlas, Engin ARSLAN tarafından geliştirilen ücretsiz ve gizlilik odaklı bir açık kaynak projesidir."
   },
-  "picker": {
+    "picker": {
     "dropTitle": "Klasör seçin veya buraya sürükleyin",
     "dropSubtitle": "Dosyalarınız cihazınızdan çıkmaz, içerikler okunmaz.",
     "selectButton": "Klasör Seç",
-    "dropAriaLabel": "Klasör seçmek için tıklayın veya sürükleyip bırakın"
+    "dropAriaLabel": "Klasör seçmek için tıklayın veya sürükleyip bırakın",
+    "summaryTitle": "Proje dizininizi saniyeler içinde yapay zekâya aktarın",
+    "summaryText": "DizinAtlas, bilgisayarınızdaki herhangi bir klasörün dosya ve alt klasör yapısını tarayıcınızda ağaç görünümünde incelemenizi sağlar. Klasörünüzü seçin ya da sürükleyip bırakın; ağacı tek tıkla panonuza kopyalayın veya PNG görseli olarak indirin. Kurulum gerekmez, verileriniz cihazınızdan çıkmaz."
   },
   "tree": {
     "searchPlaceholder": "Dosya veya klasör ara...",

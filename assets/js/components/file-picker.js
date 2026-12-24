@@ -1,6 +1,6 @@
 /**
  * Klasör seçme ve sürükle-bırak arayüz bileşeni.
- * Etiketler dil sisteminden gelir.
+ * Drop-zone bloğunun altında projenin genel özeti yer alır.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
@@ -49,6 +49,12 @@ export function createFilePicker({ onTreeReady, onError, onProgress }) {
 
   dropZone.append(iconWrap, title, subtitle, button);
 
+  const summary = createEl('section', { className: 'picker-summary' });
+  summary.append(
+    createEl('h3', { className: 'picker-summary__title', text: t('picker.summaryTitle') }),
+    createEl('p', { className: 'picker-summary__text', text: t('picker.summaryText') }),
+  );
+
   const fallbackInput = createEl('input', {
     attrs: {
       type: 'file',
@@ -59,7 +65,7 @@ export function createFilePicker({ onTreeReady, onError, onProgress }) {
     },
   });
 
-  wrapper.append(dropZone, fallbackInput);
+  wrapper.append(dropZone, summary, fallbackInput);
 
   let busy = false;
 
