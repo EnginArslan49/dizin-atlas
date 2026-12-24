@@ -1,0 +1,15 @@
+klavye-gelisim-otomasyonu/
+├── css/
+│   └── stil.css
+├── js/
+│   ├── anasayfa.js
+│   ├── veri-girisi.js
+│   ├── ortak.js
+│   └── karsilastirma.js
+├── hakkinda.html
+├── index.html
+├── kullanim-kilavuzu.html
+├── veri-girisi.html
+└── zaman-karsilastirma.html
+
+— Engin ARSLAN - DizinAtlas tarafından oluşturuldu
