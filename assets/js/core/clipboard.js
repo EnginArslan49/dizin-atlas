@@ -9,7 +9,7 @@ import { getVisibleNodes } from './directory-tree.js';
  * Görünür ağacı ASCII/Unicode ağaç metnine dönüştürür.
  * Yapay zekâ araçlarına yapıştırılmaya uygun düz metin üretir.
  */
-export function buildAsciiTree(state, options = {}) {
+export function buildAsciiTree(state) {
   const nodes = getVisibleNodes(state);
   if (nodes.length === 0) return '';
 
@@ -42,7 +42,8 @@ export function buildAsciiTree(state, options = {}) {
   }
 
   walk(root.id, '');
-  return lines.join('\n');
+
+  return `${lines.join('\n')}\n\n— Engin ARSLAN - DizinAtlas tarafından oluşturuldu`;
 }
 
 /**
@@ -92,7 +93,8 @@ export function buildTreeSvg(state) {
   const fontFamily = 'JetBrains Mono, Consolas, Menlo, monospace';
 
   const width = 720;
-  const height = paddingY * 2 + nodes.length * rowHeight;
+  const footerHeight = 36;
+  const height = paddingY * 2 + nodes.length * rowHeight + footerHeight;
 
   const esc = (str) => String(str)
     .replace(/&/g, '&amp;')
@@ -103,7 +105,7 @@ export function buildTreeSvg(state) {
   const parts = [];
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`);
   parts.push(`<rect width="${width}" height="${height}" fill="#ffffff"/>`);
-  parts.push(`<style>text{font-family:${fontFamily};font-size:${fontSize}px;fill:#0f172a;}</style>`);
+  parts.push(`<style>text{font-family:${fontFamily};font-size:${fontSize}px;fill:#0f172a;} .footer{font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:11px;fill:#94a3b8;}</style>`);
 
   nodes.forEach((node, index) => {
     const x = paddingX + node.depth * indent;
@@ -114,6 +116,9 @@ export function buildTreeSvg(state) {
     parts.push(`<circle cx="${x - 8}" cy="${y}" r="3" fill="${fill}"/>`);
     parts.push(`<text x="${x}" y="${y + 4}" fill="${fill}">${esc(label)}</text>`);
   });
+
+  const footerY = height - 14;
+  parts.push(`<text class="footer" x="${width - paddingX}" y="${footerY}" text-anchor="end">Engin ARSLAN - DizinAtlas tarafından oluşturuldu</text>`);
 
   parts.push('</svg>');
   return parts.join('\n');
