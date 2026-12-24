@@ -1,10 +1,11 @@
 /**
  * Ortak header bileşeni.
- * Dil butonu tıklandığında doğrudan TR/EN geçişi yapar.
+ * Tema ve dil kontrolleri merkezi servisler üzerinden çalışır.
  */
 
 import { NAV_ITEMS, getActivePageId } from './navigation.js';
 import { createEl, svgIcon } from '../utils/dom.js';
+import { getCurrentTheme, toggleTheme, onThemeChange } from '../core/theme.js';
 
 function buildBrand() {
   const brand = createEl('a', {
@@ -51,33 +52,32 @@ function buildNavList(t) {
 
 function buildThemeButton(t) {
   const btn = createEl('button', {
-    className: 'icon-btn',
+    className: 'icon-btn theme-btn',
     attrs: {
       type: 'button',
       'aria-label': t('header.themeToggle'),
       title: t('header.themeToggle'),
+      'aria-pressed': getCurrentTheme() === 'dark' ? 'true' : 'false',
     },
   });
 
-  const theme = document.documentElement.getAttribute('data-theme');
-  btn.append(svgIcon(theme === 'dark' ? 'sun' : 'moon', 18));
+  const render = (theme) => {
+    btn.replaceChildren(svgIcon(theme === 'dark' ? 'sun' : 'moon', 18));
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  };
+
+  render(getCurrentTheme());
 
   btn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try {
-      window.localStorage.setItem('dizinatlas:theme', next);
-    } catch (_) {}
-    btn.replaceChildren(svgIcon(next === 'dark' ? 'sun' : 'moon', 18));
+    toggleTheme();
   });
+
+  const unsubscribe = onThemeChange(render);
+  btn.addEventListener('remove', unsubscribe, { once: true });
 
   return btn;
 }
 
-/**
- * Mevcut dili gösteren yuvarlak buton.
- * Tıklandığında doğrudan diğer dile geçer.
- */
 function buildLangButton(t, currentLang, onSelect) {
   const nextLang = currentLang === 'tr' ? 'en' : 'tr';
   const label = currentLang.toUpperCase();
@@ -93,9 +93,7 @@ function buildLangButton(t, currentLang, onSelect) {
   btn.append(createEl('span', { className: 'lang-btn__label', text: label }));
 
   btn.addEventListener('click', () => {
-    if (typeof onSelect === 'function') {
-      onSelect(nextLang);
-    }
+    if (typeof onSelect === 'function') onSelect(nextLang);
   });
 
   return btn;

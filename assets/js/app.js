@@ -3,25 +3,15 @@
  */
 
 import { initLanguage, setLanguage, getLanguage, t } from './services/language-service.js';
+import { initTheme } from './core/theme.js';
 import { createHeader } from './components/header.js';
 import { createFooter } from './components/footer.js';
 import { createFilePicker } from './components/file-picker.js';
 import { createTreeState } from './core/directory-tree.js';
 import { createTreeView } from './components/tree-view.js';
 
-const THEME_STORAGE_KEY = 'dizinatlas:theme';
-
 let currentTreeState = null;
 let currentTreeView = null;
-
-function applyInitialTheme() {
-  let stored = null;
-  try {
-    stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-  } catch (_) {}
-  const theme = stored === 'dark' || stored === 'light' ? stored : 'light';
-  document.documentElement.setAttribute('data-theme', theme);
-}
 
 function renderLayout() {
   const root = document.getElementById('app');
@@ -166,7 +156,7 @@ async function handleLanguageChange(lang) {
 }
 
 async function bootstrap() {
-  applyInitialTheme();
+  initTheme();
   await initLanguage();
   renderLayout();
   mountFilePicker();

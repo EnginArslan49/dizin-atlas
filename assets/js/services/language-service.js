@@ -1,11 +1,11 @@
 /**
  * Dil servisi.
- * JSON dosyalarından çeviri yükler, tarayıcı dili ve
- * localStorage tercihini dikkate alır.
- * Eksik anahtarlar için güvenli fallback sağlar.
+ * Tema servisiyle aynı storage-service altyapısını kullanır.
  */
 
-const LANG_STORAGE_KEY = 'dizinatlas:lang';
+import { getItem, setItem } from './storage-service.js';
+
+const LANG_KEY = 'lang';
 const DEFAULT_LANG = 'tr';
 const SUPPORTED = ['tr', 'en'];
 
@@ -20,12 +20,9 @@ async function loadTranslations(lang) {
 }
 
 function resolveInitialLang() {
-  try {
-    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (stored && SUPPORTED.includes(stored)) return stored;
-  } catch (_) {
-    /* localStorage erişilemezse tarayıcı diline bakılır. */
-  }
+  const stored = getItem(LANG_KEY);
+  if (stored && SUPPORTED.includes(stored)) return stored;
+
   const nav = (navigator.language || 'tr').slice(0, 2).toLowerCase();
   return SUPPORTED.includes(nav) ? nav : DEFAULT_LANG;
 }
@@ -42,9 +39,8 @@ export async function setLanguage(lang) {
   if (!SUPPORTED.includes(lang)) return currentLang;
   currentLang = lang;
   translations = await loadTranslations(lang);
-  try {
-    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-  } catch (_) {}
+  setItem(LANG_KEY, lang);
+  document.documentElement.setAttribute('lang', lang);
   return currentLang;
 }
 
@@ -52,10 +48,6 @@ export function getLanguage() {
   return currentLang;
 }
 
-/**
- * Anahtarı çözer ve {param} yer tutucularını değiştirir.
- * Çeviri bulunamazsa varsayılan dile, o da yoksa anahtara döner.
- */
 export function t(key, params = {}) {
   const resolved = resolveKey(translations, key)
     ?? resolveKey(fallbackTranslations, key)
