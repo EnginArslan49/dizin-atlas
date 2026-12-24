@@ -401,3 +401,55 @@
   color: var(--color-text-muted);
   flex-shrink: 0;
 }
+
+/* Tree Search & Filter */
+.tree-search {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tree-search__input {
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+
+.tree-search__select {
+  width: auto;
+  min-width: 130px;
+  flex: 0 0 auto;
+}
+
+.tree-stats__item--filter {
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.tree-empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-elevated);
+}
+
+.tree-toolbar {
+  align-items: flex-start;
+}
+
+@media (max-width: 767.98px) {
+  .tree-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tree-toolbar__group {
+    justify-content: space-between;
+  }
+
+  .tree-search__select {
+    width: 100%;
+  }
+}

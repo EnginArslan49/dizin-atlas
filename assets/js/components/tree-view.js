@@ -1,26 +1,58 @@
 /**
  * Dosya ve klasör ağacı görünümü.
- *
- * - Klasörleri genişletme/daraltma
- * - Tümünü genişletme/daraltma
- * - Ağaç temizleme ve yeni klasör seçme
- * - Lazy rendering: yalnızca görünür düğümler DOM'a eklenir
+ * Arama, uzantı filtresi, genişletme/daraltma ve lazy rendering.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
 import { toggleNode, setAllExpanded, getVisibleNodes } from '../core/directory-tree.js';
+import { filterTree, getVisibleNodesFiltered } from '../core/search.js';
 import { formatBytes, formatNumber } from '../utils/helpers.js';
 
-export function createTreeView({
-  state,
-  onClear,
-  onStatsChange,
-}) {
+const COMMON_EXTENSIONS = [
+  { value: '', label: 'Tüm dosyalar' },
+  { value: 'js', label: '.js' },
+  { value: 'html', label: '.html' },
+  { value: 'css', label: '.css' },
+  { value: 'json', label: '.json' },
+  { value: 'md', label: '.md' },
+  { value: 'svg', label: '.svg' },
+  { value: 'png', label: '.png' },
+  { value: 'jpg', label: '.jpg' },
+  { value: 'ts', label: '.ts' },
+  { value: 'cs', label: '.cs' },
+];
+
+export function createTreeView({ state, onClear }) {
   const wrapper = createEl('div', { className: 'tree-view' });
 
   const toolbar = createEl('div', { className: 'tree-toolbar' });
   const toolbarLeft = createEl('div', { className: 'tree-toolbar__group' });
   const toolbarRight = createEl('div', { className: 'tree-toolbar__group' });
+
+  const searchWrap = createEl('div', { className: 'tree-search' });
+  const searchInput = createEl('input', {
+    className: 'form-control form-control-sm tree-search__input',
+    attrs: {
+      type: 'search',
+      placeholder: 'Dosya veya klasör ara...',
+      'aria-label': 'Ağaçta ara',
+    },
+  });
+
+  const extSelect = createEl('select', {
+    className: 'form-select form-select-sm tree-search__select',
+    attrs: { 'aria-label': 'Uzantıya göre filtrele' },
+  });
+
+  COMMON_EXTENSIONS.forEach((ext) => {
+    const opt = createEl('option', {
+      text: ext.label,
+      attrs: { value: ext.value },
+    });
+    extSelect.append(opt);
+  });
+
+  searchWrap.append(searchInput, extSelect);
 
   const expandAllBtn = createEl('button', {
     className: 'btn btn-sm btn-outline-secondary',
@@ -40,8 +72,8 @@ export function createTreeView({
   });
   clearBtn.append(createEl('span', { text: 'Temizle' }));
 
-  toolbarLeft.append(expandAllBtn, collapseAllBtn);
-  toolbarRight.append(clearBtn);
+  toolbarLeft.append(searchWrap);
+  toolbarRight.append(expandAllBtn, collapseAllBtn, clearBtn);
   toolbar.append(toolbarLeft, toolbarRight);
 
   const statsBar = createEl('div', { className: 'tree-stats' });
@@ -50,34 +82,51 @@ export function createTreeView({
     attrs: { role: 'tree', 'aria-label': 'Dosya ve klasör ağacı' },
   });
 
-  wrapper.append(toolbar, statsBar, treeContainer);
+  const emptyState = createEl('div', {
+    className: 'tree-empty',
+    text: 'Eşleşen dosya veya klasör bulunamadı.',
+  });
+  emptyState.hidden = true;
+
+  wrapper.append(toolbar, statsBar, treeContainer, emptyState);
+
+  let filterResult = null;
+
+  function applyFilter() {
+    filterResult = filterTree(state, searchInput.value, extSelect.value);
+    render();
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  extSelect.addEventListener('change', applyFilter);
 
   expandAllBtn.addEventListener('click', () => {
     setAllExpanded(state, true);
-    render();
+    applyFilter();
   });
 
   collapseAllBtn.addEventListener('click', () => {
     setAllExpanded(state, false);
-    render();
+    applyFilter();
   });
 
   clearBtn.addEventListener('click', () => {
     if (typeof onClear === 'function') onClear();
   });
 
-  function updateStats() {
-    const nodes = getVisibleNodes(state);
+  function updateStats(visibleCount) {
     let fileCount = 0;
     let folderCount = 0;
-    for (const node of state.nodeMap.values()) {
-      if (node.type === 'file') fileCount += 1;
-      else if (node.parentId !== null) folderCount += 1;
-    }
+    let totalBytes = 0;
 
-    const totalBytes = Array.from(state.nodeMap.values())
-      .filter((n) => n.type === 'file')
-      .reduce((sum, n) => sum + (n.size || 0), 0);
+    for (const node of state.nodeMap.values()) {
+      if (node.type === 'file') {
+        fileCount += 1;
+        totalBytes += node.size || 0;
+      } else if (node.parentId !== null) {
+        folderCount += 1;
+      }
+    }
 
     statsBar.replaceChildren(
       createEl('span', { className: 'tree-stats__item', text: `${formatNumber(fileCount)} dosya` }),
@@ -86,8 +135,11 @@ export function createTreeView({
       createEl('span', { className: 'tree-stats__item tree-stats__item--path', text: state.rootName }),
     );
 
-    if (typeof onStatsChange === 'function') {
-      onStatsChange({ files: fileCount, folders: folderCount, bytes: totalBytes });
+    if (filterResult && visibleCount !== undefined) {
+      statsBar.append(createEl('span', {
+        className: 'tree-stats__item tree-stats__item--filter',
+        text: `${visibleCount} sonuç gösteriliyor`,
+      }));
     }
   }
 
@@ -101,18 +153,23 @@ export function createTreeView({
     row.style.setProperty('--tree-depth', String(node.depth));
 
     if (node.type === 'folder') {
+      const isExpanded = filterResult
+        ? filterResult.expandedIds.has(node.id)
+        : node.expanded;
+
       const toggle = createEl('button', {
         className: 'tree-row__toggle',
         attrs: {
           type: 'button',
-          'aria-label': node.expanded ? 'Daralt' : 'Genişlet',
-          'aria-expanded': node.expanded ? 'true' : 'false',
+          'aria-label': isExpanded ? 'Daralt' : 'Genişlet',
+          'aria-expanded': isExpanded ? 'true' : 'false',
         },
       });
-      toggle.append(svgIcon(node.expanded ? 'chevronDown' : 'chevronRight', 14));
+      toggle.append(svgIcon(isExpanded ? 'chevronDown' : 'chevronRight', 14));
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
         toggleNode(state, node.id);
+        if (filterResult) filterResult = null;
         render();
       });
       row.append(toggle);
@@ -121,7 +178,13 @@ export function createTreeView({
     }
 
     const icon = createEl('span', { className: 'tree-row__icon' });
-    icon.append(svgIcon(node.type === 'folder' ? (node.expanded ? 'folderOpen' : 'folder') : 'file', 16));
+    const isFolderExpanded = filterResult
+      ? filterResult.expandedIds.has(node.id)
+      : node.expanded;
+    icon.append(svgIcon(
+      node.type === 'folder' ? (isFolderExpanded ? 'folderOpen' : 'folder') : 'file',
+      16,
+    ));
     row.append(icon);
 
     const name = createEl('span', {
@@ -141,13 +204,21 @@ export function createTreeView({
   }
 
   function render() {
-    const visible = getVisibleNodes(state);
+    const visible = filterResult
+      ? getVisibleNodesFiltered(state, filterResult)
+      : getVisibleNodes(state);
+
     const fragment = document.createDocumentFragment();
     for (const node of visible) {
       fragment.append(renderRow(node));
     }
     treeContainer.replaceChildren(fragment);
-    updateStats();
+
+    const hasFilter = Boolean((searchInput.value || '').trim() || extSelect.value);
+    emptyState.hidden = !(hasFilter && visible.length === 0);
+    treeContainer.hidden = hasFilter && visible.length === 0;
+
+    updateStats(hasFilter ? visible.length : undefined);
   }
 
   render();
