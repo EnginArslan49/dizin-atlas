@@ -504,3 +504,137 @@
 .lang-btn__label {
   line-height: 1;
 }
+
+/* Geliştirici mesajı – yüzen aksiyon butonu */
+.developer-fab {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 1040;
+
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+
+  transition: transform var(--transition-base),
+              background-color var(--transition-base),
+              box-shadow var(--transition-base);
+}
+
+.developer-fab:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.42);
+}
+
+.developer-fab:active {
+  transform: translateY(0);
+}
+
+.developer-fab--leaving {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 280ms ease, transform 280ms ease;
+  pointer-events: none;
+}
+
+/* SweetAlert2 – DizinAtlas teması */
+.swal-dizin-toast {
+  font-family: var(--font-sans) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.75rem 1rem !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.swal-dizin-toast.swal-dizin-light {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.swal-dizin-toast.swal-dizin-dark {
+  background: #111827 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #1e293b !important;
+}
+
+.swal-dizin-toast .swal2-title {
+  font-size: var(--fs-sm) !important;
+  font-weight: var(--fw-semibold) !important;
+  color: inherit !important;
+}
+
+.swal-dizin-modal.swal-dizin-light {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.swal-dizin-modal.swal-dizin-dark {
+  background: #111827 !important;
+  color: #f1f5f9 !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid #1e293b !important;
+}
+
+.swal-dizin-modal .swal2-title {
+  font-size: var(--fs-xl) !important;
+  font-weight: var(--fw-semibold) !important;
+  color: inherit !important;
+}
+
+.swal-dizin-modal .swal2-html-container,
+.swal-dizin-modal .swal2-actions {
+  color: inherit !important;
+}
+
+/* Geliştirici mesajı içeriği */
+.dev-message {
+  text-align: left;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+
+.dev-message p {
+  margin: 0 0 var(--space-3) 0;
+  color: inherit;
+}
+
+.dev-message__greeting {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-3) !important;
+}
+
+.dev-message__thanks {
+  margin-top: var(--space-4) !important;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.swal-dizin-dark .dev-message__thanks {
+  color: #cbd5e1;
+}
+
+.dev-message__signature {
+  margin-top: var(--space-3) !important;
+  text-align: right;
+  font-size: var(--fs-sm);
+}
+
+.swal-dizin-light .dev-message__signature {
+  color: #475569;
+}
+
+.swal-dizin-dark .dev-message__signature {
+  color: #cbd5e1;
+}

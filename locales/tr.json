@@ -68,5 +68,18 @@
     "multipleFoldersDropped": "Lütfen yalnızca tek bir klasör sürükleyip bırakın.",
     "emptyDrop": "Sürüklenen içerikte klasör bulunamadı.",
     "dropUnsupported": "Bu tarayıcı sürükle-bırak klasör okumayı desteklemiyor. \"Klasör Seç\" butonunu kullanın."
+  },
+  "developer": {
+    "buttonAriaLabel": "Geliştirici mesajı",
+    "modalTitle": "Geliştirici Mesajı",
+    "developerName": "Engin ARSLAN",
+    "greeting": "Merhaba!",
+    "body1": "DizinAtlas'ı geliştirmekten büyük mutluluk duydum. Bu proje tamamen ücretsizdir ve açık kaynak olarak sunulmuştur.",
+    "body2": "Amacım, geliştiricilerin proje dizinlerini hızlıca inceleyebilmesini ve yapay zekâ araçlarına kolayca aktarabilmesini sağlamaktı.",
+    "body3": "Gizliliğinize büyük önem veriyorum. Dosyalarınız asla cihazınızdan çıkmaz, hiçbir veri sunucuya gönderilmez. Tüm işlemler tarayıcınızda gerçekleşir.",
+    "body4": "Geri bildirimleriniz, önerileriniz veya katkılarınız benim için çok değerli. GitHub üzerinden benimle iletişime geçebilirsiniz.",
+    "thanks": "DizinAtlas'ı tercih ettiğiniz için teşekkür ederim.",
+    "closeButton": "Anladım, teşekkürler",
+    "githubButton": "GitHub'da Görüntüle"
   }
 }

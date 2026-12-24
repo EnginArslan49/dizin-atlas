@@ -9,6 +9,8 @@ import { createFooter } from './components/footer.js';
 import { createFilePicker } from './components/file-picker.js';
 import { createTreeState } from './core/directory-tree.js';
 import { createTreeView } from './components/tree-view.js';
+import { mountDeveloperMessage } from './components/developer-message.js';
+import { showSuccess, showError } from './components/notifications.js';
 
 let currentTreeState = null;
 let currentTreeView = null;
@@ -63,20 +65,13 @@ function handleTreeReady(result) {
   treeHost.append(currentTreeView.element);
   main.replaceChildren(treeHost);
 
-  if (window.Swal) {
-    window.Swal.fire({
-      icon: 'success',
-      title: t('messages.scanSuccessTitle'),
-      text: t('messages.scanSuccessText', {
-        files: result.stats.files,
-        folders: result.stats.folders,
-      }),
-      timer: 2200,
-      showConfirmButton: false,
-      toast: true,
-      position: 'bottom-end',
-    });
-  }
+  showSuccess(
+    t('messages.scanSuccessTitle'),
+    t('messages.scanSuccessText', {
+      files: result.stats.files,
+      folders: result.stats.folders,
+    }),
+  );
 }
 
 function handleClearTree() {
@@ -119,18 +114,7 @@ function handlePickerError(error) {
   }
 
   console.error('Dosya seçici hatası:', error);
-
-  if (window.Swal) {
-    window.Swal.fire({
-      icon: 'error',
-      title: t('messages.errorTitle'),
-      text: message,
-      toast: true,
-      position: 'bottom-end',
-      timer: 3500,
-      showConfirmButton: false,
-    });
-  }
+  showError(t('messages.errorTitle'), message);
 }
 
 async function handleLanguageChange(lang) {
@@ -160,6 +144,7 @@ async function bootstrap() {
   await initLanguage();
   renderLayout();
   mountFilePicker();
+  mountDeveloperMessage();
 }
 
 bootstrap().catch((err) => {

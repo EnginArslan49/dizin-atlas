@@ -68,5 +68,18 @@
     "multipleFoldersDropped": "Please drop only one folder.",
     "emptyDrop": "No folder found in the dropped content.",
     "dropUnsupported": "This browser does not support drag-and-drop folder reading. Use the \"Select Folder\" button."
+  },
+  "developer": {
+    "buttonAriaLabel": "Developer message",
+    "modalTitle": "Developer Message",
+    "developerName": "Engin ARSLAN",
+    "greeting": "Hello!",
+    "body1": "I truly enjoyed building DizinAtlas. This project is completely free and released as open source.",
+    "body2": "My goal was to help developers quickly inspect project directories and transfer them to AI tools effortlessly.",
+    "body3": "I care deeply about your privacy. Your files never leave your device and no data is ever sent to any server. Everything runs in your browser.",
+    "body4": "Your feedback, suggestions, or contributions are very valuable to me. You can reach out via GitHub.",
+    "thanks": "Thank you for choosing DizinAtlas.",
+    "closeButton": "Got it, thanks",
+    "githubButton": "View on GitHub"
   }
 }

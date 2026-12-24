@@ -1,6 +1,5 @@
 /**
  * Dosya ve klasör ağacı görünümü.
- * Tüm etiketler dil sisteminden gelir.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
@@ -10,21 +9,9 @@ import { filterTree, getVisibleNodesFiltered } from '../core/search.js';
 import { buildAsciiTree, copyText, downloadTreeAsPng } from '../core/clipboard.js';
 import { computeStatistics } from '../core/statistics.js';
 import { formatBytes, formatNumber } from '../utils/helpers.js';
+import { showSuccess, showError } from './notifications.js';
 
 const COMMON_EXTENSION_VALUES = ['js', 'html', 'css', 'json', 'md', 'svg', 'png', 'jpg', 'ts', 'cs'];
-
-function showToast(icon, title) {
-  if (window.Swal) {
-    window.Swal.fire({
-      icon,
-      title,
-      toast: true,
-      position: 'bottom-end',
-      timer: 2200,
-      showConfirmButton: false,
-    });
-  }
-}
 
 export function createTreeView({ state, onClear }) {
   const wrapper = createEl('div', { className: 'tree-view' });
@@ -136,19 +123,15 @@ export function createTreeView({ state, onClear }) {
   copyBtn.addEventListener('click', async () => {
     const text = buildAsciiTree(state);
     const ok = await copyText(text);
-    showToast(
-      ok ? 'success' : 'error',
-      ok ? t('messages.copySuccess') : t('messages.copyError'),
-    );
+    if (ok) showSuccess(t('messages.copySuccess'));
+    else showError(t('messages.errorTitle'), t('messages.copyError'));
   });
 
   downloadBtn.addEventListener('click', async () => {
     const safeName = state.rootName.replace(/[^\w\-]+/g, '-').toLowerCase() || 'dizin';
     const ok = await downloadTreeAsPng(state, `${safeName}-agac.png`);
-    showToast(
-      ok ? 'success' : 'error',
-      ok ? t('messages.pngSuccess') : t('messages.pngError'),
-    );
+    if (ok) showSuccess(t('messages.pngSuccess'));
+    else showError(t('messages.errorTitle'), t('messages.pngError'));
   });
 
   clearBtn.addEventListener('click', () => {
