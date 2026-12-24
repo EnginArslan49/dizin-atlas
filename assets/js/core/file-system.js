@@ -1,22 +1,21 @@
 /**
  * Yerel dosya sistemi erişimi.
  *
- * - File System Access API destekleniyorsa showDirectoryPicker() kullanılır.
- * - Desteklenmeyen tarayıcılarda input[webkitdirectory] alternatifi kullanılır.
- * - Sürükle-bırak ile gelen DirectoryEntry / FileList işlenir.
- * - Dosya içerikleri asla okunmaz; yalnızca isim ve boyut bilgisi alınır.
+ * Güvenlik ve performans notları:
+ * - Dosya içerikleri asla okunmaz; yalnızca isim ve boyut alınır.
+ * - Maksimum klasör derinliği sınırlandırılır (stack overflow önlemi).
+ * - Erişilemeyen klasörler uygulamayı çökertmez.
+ * - Sembolik bağlantı döngüleri derinlik sınırıyla engellenir.
+ * - Çok büyük klasörlerde UI'ın donmaması için tarama asenkrondur.
  */
 
 const MAX_DEPTH = 64;
+const MAX_ENTRIES_PER_FOLDER = 50000;
 
 export function isFileSystemAccessSupported() {
   return typeof window.showDirectoryPicker === 'function';
 }
 
-/**
- * Kullanıcının klasör seçmesini sağlar.
- * İptal edilirse null döner.
- */
 export async function pickDirectory() {
   if (!isFileSystemAccessSupported()) {
     throw new Error('FILE_SYSTEM_API_UNSUPPORTED');
@@ -34,10 +33,6 @@ export async function pickDirectory() {
   }
 }
 
-/**
- * File System Access API handle'ından ağaç verisi üretir.
- * Salt okunur; dosya içeriği okunmaz.
- */
 export async function scanDirectoryHandle(handle, { onProgress } = {}) {
   const stats = { files: 0, folders: 0, bytes: 0 };
 
@@ -69,6 +64,10 @@ async function walkHandle(handle, parentNode, stats, depth, onProgress) {
   try {
     for await (const [name, childHandle] of handle.entries()) {
       entries.push({ name, handle: childHandle });
+      if (entries.length >= MAX_ENTRIES_PER_FOLDER) {
+        console.warn('Klasör giriş sayısı sınırına ulaşıldı:', parentNode.path);
+        break;
+      }
     }
   } catch (error) {
     console.warn('Klasör okunamadı:', parentNode.path, error);
@@ -92,9 +91,9 @@ async function walkHandle(handle, parentNode, stats, depth, onProgress) {
       let size = 0;
       try {
         const file = await childHandle.getFile();
-        size = file.size;
+        size = typeof file.size === 'number' ? file.size : 0;
       } catch (_) {
-        /* Erişilemeyen dosyalar 0 boyutla eklenir. */
+        /* Erişilemeyen veya değişmiş dosyalar 0 boyutla eklenir. */
       }
       stats.files += 1;
       stats.bytes += size;
@@ -111,9 +110,6 @@ async function walkHandle(handle, parentNode, stats, depth, onProgress) {
   }
 }
 
-/**
- * input[webkitdirectory] ile seçilen FileList'i ağaç verisine dönüştürür.
- */
 export function scanFileList(fileList) {
   const stats = { files: 0, folders: 0, bytes: 0 };
   const rootName = extractRootName(fileList);
@@ -184,10 +180,6 @@ function extractRootName(fileList) {
   return firstPart || 'Klasör';
 }
 
-/**
- * Sürükle-bırak ile bırakılan öğeleri ağaç verisine dönüştürür.
- * FileSystemEntry API'si kullanılır; desteklenmiyorsa null döner.
- */
 export async function scanDroppedEntries(entries) {
   const stats = { files: 0, folders: 0, bytes: 0 };
 
@@ -276,6 +268,10 @@ function walkEntry(entry, parentNode, stats, depth) {
               return;
             }
             allEntries.push(...batch);
+            if (allEntries.length >= MAX_ENTRIES_PER_FOLDER) {
+              resolve();
+              return;
+            }
             readBatch();
           },
           () => resolve(),
@@ -290,9 +286,6 @@ function walkEntry(entry, parentNode, stats, depth) {
   });
 }
 
-/**
- * Ağaç düğümlerini klasör önce, alfabetik sıralar.
- */
 function sortTree(node) {
   if (!node || !Array.isArray(node.children)) return;
 
@@ -306,9 +299,6 @@ function sortTree(node) {
   }
 }
 
-/**
- * Tarama sonrası toplam boyutları hesaplar.
- */
 export function computeFolderSizes(node) {
   if (!node) return 0;
 

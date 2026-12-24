@@ -287,6 +287,8 @@ Erişilemeyen klasörler, bozuk dosya girdileri ve beklenmeyen tarayıcı hatala
 ### 6.6. Derinlik ve Kaynak Koruması
 
 Çok derin klasör yapıları ve aşırı büyük girdiler için uygun sınırlar uygulanarak sonsuz döngü, bellek tüketimi ve performans sorunları azaltılır.
+- **Giriş Sayısı Sınırı** - Tek bir klasörde 50.000'den fazla girdi taranmaz; aşırı büyük dizinlerde bellek tükenmesi önlenir.
+- **DOM Render Sınırı** - Aynı anda en fazla 5.000 düğüm DOM'a eklenir; kalanı için arama/filtre kullanılması önerilir.
 
 ### 6.7. Güvenli Depolama
 

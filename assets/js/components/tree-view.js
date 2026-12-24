@@ -237,16 +237,32 @@ export function createTreeView({ state, onClear }) {
     return row;
   }
 
+    const MAX_VISIBLE_RENDER = 5000;
+
   function render() {
-    const visible = filterResult
+    let visible = filterResult
       ? getVisibleNodesFiltered(state, filterResult)
       : getVisibleNodes(state);
+
+    let truncated = false;
+    if (visible.length > MAX_VISIBLE_RENDER) {
+      visible = visible.slice(0, MAX_VISIBLE_RENDER);
+      truncated = true;
+    }
 
     const fragment = document.createDocumentFragment();
     for (const node of visible) {
       fragment.append(renderRow(node));
     }
     treeContainer.replaceChildren(fragment);
+
+    if (truncated) {
+      const note = createEl('div', {
+        className: 'tree-truncated',
+        text: `İlk ${MAX_VISIBLE_RENDER} öğe gösteriliyor. Daha fazlası için arama veya filtre kullanın.`,
+      });
+      treeContainer.append(note);
+    }
 
     const hasFilter = Boolean((searchInput.value || '').trim() || extSelect.value);
     emptyState.hidden = !(hasFilter && visible.length === 0);
