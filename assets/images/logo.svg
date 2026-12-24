@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48">
+  <rect x="0" y="8" width="32" height="32" rx="6" fill="#2563eb"/>
+  <path d="M7 16h8l2 4h10v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V16z" fill="#ffffff"/>
+  <text x="42" y="30" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600" fill="#0f172a">DizinAtlas</text>
+</svg>
