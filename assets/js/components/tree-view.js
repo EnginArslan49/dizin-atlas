@@ -1,11 +1,13 @@
 /**
  * Dosya ve klasör ağacı görünümü.
- * Arama, uzantı filtresi, genişletme/daraltma ve lazy rendering.
+ * Arama, filtre, genişletme/daraltma, kopyalama ve görsel indirme.
  */
 
 import { createEl, svgIcon } from '../utils/dom.js';
 import { toggleNode, setAllExpanded, getVisibleNodes } from '../core/directory-tree.js';
 import { filterTree, getVisibleNodesFiltered } from '../core/search.js';
+import { buildAsciiTree, copyText, downloadTreeAsPng } from '../core/clipboard.js';
+import { computeStatistics } from '../core/statistics.js';
 import { formatBytes, formatNumber } from '../utils/helpers.js';
 
 const COMMON_EXTENSIONS = [
@@ -22,12 +24,25 @@ const COMMON_EXTENSIONS = [
   { value: 'cs', label: '.cs' },
 ];
 
+function showToast(icon, title) {
+  if (window.Swal) {
+    window.Swal.fire({
+      icon,
+      title,
+      toast: true,
+      position: 'bottom-end',
+      timer: 2200,
+      showConfirmButton: false,
+    });
+  }
+}
+
 export function createTreeView({ state, onClear }) {
   const wrapper = createEl('div', { className: 'tree-view' });
 
   const toolbar = createEl('div', { className: 'tree-toolbar' });
   const toolbarLeft = createEl('div', { className: 'tree-toolbar__group' });
-  const toolbarRight = createEl('div', { className: 'tree-toolbar__group' });
+  const toolbarRight = createEl('div', { className: 'tree-toolbar__group tree-toolbar__group--actions' });
 
   const searchWrap = createEl('div', { className: 'tree-search' });
   const searchInput = createEl('input', {
@@ -45,11 +60,10 @@ export function createTreeView({ state, onClear }) {
   });
 
   COMMON_EXTENSIONS.forEach((ext) => {
-    const opt = createEl('option', {
+    extSelect.append(createEl('option', {
       text: ext.label,
       attrs: { value: ext.value },
-    });
-    extSelect.append(opt);
+    }));
   });
 
   searchWrap.append(searchInput, extSelect);
@@ -66,6 +80,18 @@ export function createTreeView({ state, onClear }) {
   });
   collapseAllBtn.append(svgIcon('chevronRight', 14), createEl('span', { text: 'Daralt' }));
 
+  const copyBtn = createEl('button', {
+    className: 'btn btn-sm btn-primary',
+    attrs: { type: 'button', title: 'Ağaç Yapısını Kopyala' },
+  });
+  copyBtn.append(svgIcon('copy', 14), createEl('span', { text: 'Ağacı Kopyala' }));
+
+  const downloadBtn = createEl('button', {
+    className: 'btn btn-sm btn-outline-primary',
+    attrs: { type: 'button', title: 'Görsel Olarak İndir (PNG)' },
+  });
+  downloadBtn.append(svgIcon('download', 14), createEl('span', { text: 'PNG İndir' }));
+
   const clearBtn = createEl('button', {
     className: 'btn btn-sm btn-outline-danger',
     attrs: { type: 'button', title: 'Ağacı Temizle' },
@@ -73,10 +99,12 @@ export function createTreeView({ state, onClear }) {
   clearBtn.append(createEl('span', { text: 'Temizle' }));
 
   toolbarLeft.append(searchWrap);
-  toolbarRight.append(expandAllBtn, collapseAllBtn, clearBtn);
+  toolbarRight.append(expandAllBtn, collapseAllBtn, copyBtn, downloadBtn, clearBtn);
   toolbar.append(toolbarLeft, toolbarRight);
 
   const statsBar = createEl('div', { className: 'tree-stats' });
+  const extBar = createEl('div', { className: 'tree-stats tree-stats--extensions' });
+
   const treeContainer = createEl('div', {
     className: 'tree-container',
     attrs: { role: 'tree', 'aria-label': 'Dosya ve klasör ağacı' },
@@ -88,7 +116,7 @@ export function createTreeView({ state, onClear }) {
   });
   emptyState.hidden = true;
 
-  wrapper.append(toolbar, statsBar, treeContainer, emptyState);
+  wrapper.append(toolbar, statsBar, extBar, treeContainer, emptyState);
 
   let filterResult = null;
 
@@ -102,36 +130,39 @@ export function createTreeView({ state, onClear }) {
 
   expandAllBtn.addEventListener('click', () => {
     setAllExpanded(state, true);
-    applyFilter();
+    if (filterResult) filterResult = null;
+    render();
   });
 
   collapseAllBtn.addEventListener('click', () => {
     setAllExpanded(state, false);
-    applyFilter();
+    if (filterResult) filterResult = null;
+    render();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = buildAsciiTree(state);
+    const ok = await copyText(text);
+    showToast(ok ? 'success' : 'error', ok ? 'Ağaç yapısı kopyalandı.' : 'Panoya kopyalanamadı.');
+  });
+
+  downloadBtn.addEventListener('click', async () => {
+    const safeName = state.rootName.replace(/[^\w\-]+/g, '-').toLowerCase() || 'dizin';
+    const ok = await downloadTreeAsPng(state, `${safeName}-agac.png`);
+    showToast(ok ? 'success' : 'error', ok ? 'PNG görseli indirildi.' : 'Görsel oluşturulamadı.');
   });
 
   clearBtn.addEventListener('click', () => {
     if (typeof onClear === 'function') onClear();
   });
 
-  function updateStats(visibleCount) {
-    let fileCount = 0;
-    let folderCount = 0;
-    let totalBytes = 0;
-
-    for (const node of state.nodeMap.values()) {
-      if (node.type === 'file') {
-        fileCount += 1;
-        totalBytes += node.size || 0;
-      } else if (node.parentId !== null) {
-        folderCount += 1;
-      }
-    }
+  function renderStats(visibleCount) {
+    const stats = computeStatistics(state);
 
     statsBar.replaceChildren(
-      createEl('span', { className: 'tree-stats__item', text: `${formatNumber(fileCount)} dosya` }),
-      createEl('span', { className: 'tree-stats__item', text: `${formatNumber(folderCount)} klasör` }),
-      createEl('span', { className: 'tree-stats__item', text: formatBytes(totalBytes) }),
+      createEl('span', { className: 'tree-stats__item', text: `${formatNumber(stats.files)} dosya` }),
+      createEl('span', { className: 'tree-stats__item', text: `${formatNumber(stats.folders)} klasör` }),
+      createEl('span', { className: 'tree-stats__item', text: formatBytes(stats.bytes) }),
       createEl('span', { className: 'tree-stats__item tree-stats__item--path', text: state.rootName }),
     );
 
@@ -140,6 +171,23 @@ export function createTreeView({ state, onClear }) {
         className: 'tree-stats__item tree-stats__item--filter',
         text: `${visibleCount} sonuç gösteriliyor`,
       }));
+    }
+
+    extBar.replaceChildren();
+    if (stats.topExtensions.length > 0) {
+      const label = createEl('span', {
+        className: 'tree-stats__label',
+        text: 'En sık uzantılar:',
+      });
+      extBar.append(label);
+      stats.topExtensions.forEach(([ext, count]) => {
+        extBar.append(createEl('span', {
+          className: 'tree-stats__badge',
+          text: `.${ext} (${count})`,
+        }));
+      });
+    } else {
+      extBar.hidden = true;
     }
   }
 
@@ -187,11 +235,10 @@ export function createTreeView({ state, onClear }) {
     ));
     row.append(icon);
 
-    const name = createEl('span', {
+    row.append(createEl('span', {
       className: 'tree-row__name',
       text: node.name,
-    });
-    row.append(name);
+    }));
 
     if (node.type === 'file' && node.size) {
       row.append(createEl('span', {
@@ -218,7 +265,7 @@ export function createTreeView({ state, onClear }) {
     emptyState.hidden = !(hasFilter && visible.length === 0);
     treeContainer.hidden = hasFilter && visible.length === 0;
 
-    updateStats(hasFilter ? visible.length : undefined);
+    renderStats(hasFilter ? visible.length : undefined);
   }
 
   render();

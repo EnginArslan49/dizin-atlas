@@ -453,3 +453,32 @@
     width: 100%;
   }
 }
+.tree-toolbar__group--actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tree-stats--extensions {
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+}
+
+.tree-stats__label {
+  color: var(--color-text-muted);
+  margin-right: var(--space-1);
+}
+
+.tree-stats__badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 767.98px) {
+  .tree-toolbar__group--actions {
+    justify-content: flex-start;
+  }
+}
