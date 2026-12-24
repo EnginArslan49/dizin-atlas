@@ -3,6 +3,7 @@
  */
 
 import { initLanguage, setLanguage, getLanguage, t } from './services/language-service.js';
+import { applyPageSeo } from './services/seo-service.js';
 import { initTheme } from './core/theme.js';
 import { createHeader } from './components/header.js';
 import { createFooter } from './components/footer.js';
@@ -18,7 +19,6 @@ import {
   renderPrivacyPage,
   renderFaqPage,
 } from './components/page-content.js';
-import { applyPageSeo } from './services/seo-service.js';
 
 let currentTreeState = null;
 let currentTreeView = null;

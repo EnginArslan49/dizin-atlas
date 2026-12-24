@@ -1,6 +1,7 @@
 /**
- * Sayfa başlığı, meta açıklaması, canonical, Open Graph ve
- * JSON-LD yapılandırılmış verilerini dil ve sayfaya göre günceller.
+ * Sayfa başlığı, meta açıklaması, canonical, Open Graph,
+ * Twitter Card ve JSON-LD yapılandırılmış verilerini
+ * aktif dile ve sayfaya göre günceller.
  */
 
 import { getLanguage, t } from './language-service.js';
@@ -70,7 +71,8 @@ const META_BY_PAGE = {
 
 function getPageId() {
   const path = window.location.pathname.split('/').pop() || 'index.html';
-  return path.replace('.html', '') || 'index';
+  const cleaned = path.replace('.html', '');
+  return cleaned === '' ? 'index' : cleaned;
 }
 
 function setMeta(selector, attr, value) {
