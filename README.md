@@ -241,9 +241,9 @@ DizinAtlas açık kaynaklı bir projedir. Projeyi geliştirmek, hata bildirmek v
 1. GitHub üzerinden depoyu Fork edin.
 2. Yeni bir geliştirme dalı oluşturun.
 3. Değişikliklerinizi gerçekleştirin.
-4. Conventional Commits standardına uygun commit mesajları kullanın.
-5. Değişikliklerinizi test edin.
-6. Pull Request oluşturun.
+4. Değişikliklerinizi test edin.
+5. İlgili commit mesajlarınızı herkesin anlayabileceği şekilde kullanın.
+6. Pull Request oluşturup tarafıma iletin.
 
 Yeni bir geliştirme dalı oluşturmak için:
 
